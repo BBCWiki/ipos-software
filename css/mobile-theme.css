@@ -1,0 +1,976 @@
+/* iPOS Mobile — luce fresca e direzione, senza onde animate */
+:root {
+  --accent: #397b75;
+  --accent-hover: #2d625d;
+  --accent-soft: #397b751a;
+}
+:root[data-theme="dark"] {
+  --accent: #65a9a1;
+  --accent-hover: #4b9289;
+  --accent-soft: #65a9a129;
+}
+
+#hero.hero {
+  background-color: #f2f7f5 !important;
+  background-image:
+    radial-gradient(ellipse 40% 62% at 82% 34%, rgba(57, 123, 117, .11) 0%, rgba(57, 123, 117, 0) 72%),
+    linear-gradient(132deg, transparent 0%, transparent 42%, rgba(57, 123, 117, .035) 42.2%, rgba(57, 123, 117, .035) 59%, transparent 59.2%),
+    linear-gradient(118deg, #f8faf9 0%, #f2f7f6 57%, #edf4f2 100%) !important;
+}
+#hero.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(48vw, 680px);
+  height: auto;
+  aspect-ratio: 1;
+  right: -6%;
+  top: -18%;
+  bottom: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(84, 150, 141, .10), transparent 68%);
+}
+/* Il motivo animato della hero arriva da mobile-motion.css */
+:root[data-theme="dark"] #hero.hero {
+  background-color: #121b1b !important;
+  background-image:
+    radial-gradient(ellipse 42% 65% at 82% 34%, rgba(101, 169, 161, .13) 0%, transparent 72%),
+    linear-gradient(132deg, transparent 0%, transparent 42%, rgba(101, 169, 161, .045) 42.2%, rgba(101, 169, 161, .045) 59%, transparent 59.2%),
+    linear-gradient(118deg, #121b1b 0%, #151d21 57%, #14201e 100%) !important;
+}
+
+/* Layout finale della hero, allineato a iPOS Bistrò. Mantiene gli accenti di IPos Mobile. */
+main > #hero.hero {
+  --hero-space: clamp(32px, 4vw, 64px);
+  position: relative;
+  isolation: isolate;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: var(--hero-space) 0 clamp(64px, 6vw, 96px) !important;
+  overflow: clip !important;
+  scroll-margin-top: 96px;
+}
+
+#hero.hero *,
+#hero.hero *::before,
+#hero.hero *::after {
+  box-sizing: border-box;
+}
+#hero.hero .vision-motion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: rgba(42, 82, 190, .18);
+}
+#hero.hero .vision-motion-bg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#hero.hero .hero-grid.hero-with-config {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: clamp(24px, 3vw, 40px) !important;
+  width: calc(100% - 48px) !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+#hero.hero .hero-left-col {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 28px;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#hero.hero .hero-stage,
+#hero.hero .hero-copy {
+  position: relative;
+  width: 100%;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#hero.hero .hero-stage {
+  display: flex;
+  flex: 1 0 300px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+#hero.hero .stage-tilt-wrap {
+  position: relative;
+  display: block;
+  flex: 1 0 300px;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 300px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #dfe6f0;
+  box-shadow: 0 14px 32px -20px rgba(15, 23, 42, .25);
+  transform: none !important;
+}
+#hero.hero .stage-hero-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center;
+  border-radius: 0;
+  transform: none !important;
+}
+#hero.hero .stage-caption-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 4px;
+  padding: 30px 20px 16px;
+  background: linear-gradient(transparent, rgba(15, 23, 42, .82));
+  color: #fff;
+}
+#hero.hero .stage-caption-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#hero.hero .stage-caption-desc {
+  font-size: 12px;
+  line-height: 1.45;
+}
+#hero.hero .stage-shadow {
+  display: none;
+}
+#hero.hero .module-tabs {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .7);
+}
+#hero.hero .module-tab {
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #526077;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#hero.hero .module-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+#hero.hero .module-tab:focus-visible,
+#hero.hero .hero-config-panel .choice-btn:focus-visible,
+#hero.hero .hero-config-panel .btn-full:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#hero.hero .hero-copy {
+  flex: 0 0 auto;
+}
+#hero.hero .hero-title {
+  margin: 0 0 16px !important;
+  color: #0f172a;
+  font-size: clamp(32px, 3.25vw, 46px) !important;
+  font-weight: 700;
+  line-height: 1.12 !important;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#hero.hero .hero-sub {
+  max-width: 60ch;
+  margin: 0 !important;
+  color: #526077;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.65;
+}
+#hero.hero .hero-trust-strip {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start;
+  gap: 16px !important;
+  width: 100%;
+  margin: 24px 0 0 !important;
+  padding: 18px 0 0 !important;
+  border-top: 1px solid rgba(15, 23, 42, .12);
+}
+#hero.hero .trust-item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#hero.hero .trust-val {
+  display: block;
+  color: #0f172a;
+  font-size: 14px !important;
+  font-weight: 700;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+#hero.hero .trust-label {
+  display: block;
+  margin-top: 5px;
+  color: #526077;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+#hero.hero .hero-config-panel {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: clamp(20px, 2vw, 28px) !important;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, .18);
+  scroll-margin-top: 96px;
+}
+#hero.hero .hero-config-panel .kicker-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 12px;
+  color: #526077;
+  font-size: 11px;
+  line-height: 1.5;
+}
+#hero.hero .hero-config-panel .section-title {
+  margin: 0 0 24px !important;
+  color: #0f172a;
+  font-size: clamp(26px, 2.2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+#hero.hero .hero-config-panel .config-group {
+  margin: 0 0 20px !important;
+  padding: 0;
+}
+#hero.hero .hero-config-panel .config-label {
+  display: block;
+  margin: 0 0 8px;
+  color: #526077;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#hero.hero .hero-config-panel .option-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#hero.hero .hero-config-panel .option-row[data-group="infra"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#hero.hero .hero-config-panel .choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 42px;
+  height: auto;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #dce0e5;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .65);
+  color: #526077;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#hero.hero .hero-config-panel .choice-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #0f172a;
+  font-weight: 600;
+}
+#hero.hero .hero-config-panel .choice-btn:hover {
+  border-color: var(--accent);
+}
+#hero.hero .hero-config-panel .spec-list {
+  display: grid;
+  gap: 0;
+  margin: 4px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(15, 23, 42, .1);
+}
+#hero.hero .hero-config-panel .spec-row {
+  display: grid;
+  grid-template-columns: minmax(92px, .34fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+  font-size: 11px;
+  line-height: 1.5;
+}
+#hero.hero .hero-config-panel .spec-key {
+  color: #0f172a;
+  font-weight: 700;
+}
+#hero.hero .hero-config-panel .spec-val {
+  min-width: 0;
+  color: #526077;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#hero.hero .hero-config-panel .config-actions {
+  margin: auto 0 0 !important;
+  padding-top: 32px;
+}
+#hero.hero .hero-config-panel .btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+#hero.hero .hero-config-panel .btn-full:hover {
+  background: var(--accent-hover);
+}
+
+
+:root[data-theme="dark"] #hero.hero .hero-title,
+:root[data-theme="dark"] #hero.hero .trust-val,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .section-title,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .spec-key,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .choice-btn.is-active {
+  color: #f1f5f9;
+}
+:root[data-theme="dark"] #hero.hero .hero-sub,
+:root[data-theme="dark"] #hero.hero .trust-label,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .kicker-meta,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .config-label,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .spec-val {
+  color: #b6c2d2;
+}
+:root[data-theme="dark"] #hero.hero .hero-trust-strip,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .spec-list,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .spec-row {
+  border-color: rgba(255, 255, 255, .12);
+}
+:root[data-theme="dark"] #hero.hero .module-tabs {
+  border-color: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .05);
+}
+:root[data-theme="dark"] #hero.hero .module-tab {
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] #hero.hero .module-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+:root[data-theme="dark"] #hero.hero .hero-config-panel {
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(26, 30, 36, .95);
+}
+:root[data-theme="dark"] #hero.hero .hero-config-panel .choice-btn {
+  border-color: #475569;
+  background: rgba(255, 255, 255, .04);
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] #hero.hero .hero-config-panel .choice-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 1024px) {
+  #hero.hero .hero-grid.hero-with-config {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+    max-width: 760px !important;
+  }
+  #hero.hero .hero-left-col {
+    gap: 24px;
+  }
+  #hero.hero .hero-stage {
+    flex: none;
+  }
+  #hero.hero .stage-tilt-wrap {
+    flex: none;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+  #hero.hero .hero-config-panel .config-actions {
+    margin-top: 0 !important;
+  }
+}
+@media (max-width: 640px) {
+  main > #hero.hero {
+    padding: 32px 0 56px !important;
+  }
+  #hero.hero .hero-grid.hero-with-config {
+    gap: 28px !important;
+    width: calc(100% - 32px) !important;
+  }
+  #hero.hero .stage-tilt-wrap {
+    aspect-ratio: 4 / 3 !important;
+    border-radius: 16px;
+  }
+  #hero.hero .stage-caption-bar {
+    padding: 30px 18px 16px;
+  }
+  #hero.hero .module-tab {
+    min-height: 48px;
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  #hero.hero .hero-title {
+    font-size: clamp(28px, 7.5vw, 36px) !important;
+  }
+  #hero.hero .hero-trust-strip {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  #hero.hero .hero-config-panel {
+    padding: 20px 16px !important;
+  }
+  #hero.hero .hero-config-panel .choice-btn {
+    min-height: 48px;
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+  #hero.hero .hero-config-panel .spec-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px 0;
+  }
+}
+
+#hero.hero .hero-copy { display: block !important; }
+#hero.hero .hero-copy > .kicker-meta { margin: 0 0 12px; color: var(--accent); font-size: 12px; }
+#hero.hero .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+#hero.hero .hero-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; }
+#hero.hero .hero-actions .btn-primary { background: var(--accent); color: #fff; }
+#hero.hero .hero-actions .btn-ghost { border: 1px solid rgba(57,123,117,.25); background: rgba(255,255,255,.7); color: #0f172a; }
+#hero.hero .hero-actions .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#hero.hero .module-tab.is-active, #hero.hero .hero-config-panel .btn-full { color: #fff; }
+@media (max-width:640px) { #hero.hero .hero-actions { flex-direction: column; } #hero.hero .hero-actions .btn { width:100%; } }
+
+/* Tooltip descrizione su hover/focus per i pulsanti configuratore Mobile */
+#hero.hero .hero-config-panel .choice-btn[data-sub] {
+  position: relative;
+}
+
+#hero.hero .hero-config-panel .choice-btn[data-sub]::after {
+  content: none;
+}
+
+#hero.hero .hero-config-panel .choice-btn[data-sub]:hover::after,
+#hero.hero .hero-config-panel .choice-btn[data-sub]:focus-visible::after {
+  content: attr(data-sub);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(320px, 85vw);
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: left;
+  z-index: 9999;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+  pointer-events: none;
+}
+
+/* Compatta la CTA di Mobile all'altezza di Bistrò */
+main > #ecosistema.bento-section + .cta-section {
+  padding-top: 8px !important;
+  padding-bottom: clamp(28px, 3.5vw, 48px) !important;
+}
+
+.cta-section .cta-box {
+  padding: 20px 28px !important;
+  gap: 18px !important;
+  border-radius: 16px !important;
+}
+
+.cta-section .cta-copy {
+  max-width: 66ch !important;
+}
+
+.cta-section .kicker-meta {
+  margin-bottom: 4px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+.cta-section .section-title {
+  margin: 0 0 4px !important;
+  font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
+  line-height: 1.15 !important;
+}
+
+.cta-section .section-sub {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+.cta-section .btn {
+  min-height: 40px !important;
+  padding: 10px 16px !important;
+  font-size: 12.5px !important;
+}
+
+@media (max-width: 640px) {
+  .cta-section .cta-box {
+    padding: 18px 20px !important;
+  }
+}
+
+.cta-section .btn-primary {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+
+.cta-section .btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.cta-section .btn-ghost {
+  border: 1px solid rgba(57, 123, 117, .3);
+  background: rgba(255, 255, 255, .75);
+  color: #0f172a;
+}
+
+:root[data-theme="dark"] .cta-section .cta-box {
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(26, 30, 36, .95);
+}
+
+:root[data-theme="dark"] .cta-section .section-title {
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .cta-section .section-sub {
+  color: #b6c2d2;
+}
+
+:root[data-theme="dark"] .cta-section .btn-ghost {
+  border-color: rgba(101, 169, 161, .35);
+  background: rgba(255, 255, 255, .05);
+  color: #f1f5f9;
+}
+
+@media (max-width: 640px) {
+  .cta-section .cta-actions,
+  .cta-section .btn {
+    width: 100%;
+  }
+}
+
+section#hero.hero .hero-left-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+section#hero.hero .hero-stage,
+section#hero.hero .stage-tilt-wrap,
+section#hero.hero .hero-copy {
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
+  translate: none !important;
+  will-change: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+@media (min-width: 1181px) {
+  #hero.hero .hero-trust-strip {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 16px !important;
+  }
+
+  #hero.hero .hero-trust-strip .trust-item {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+  }
+
+  #hero.hero .hero-trust-strip .trust-label {
+    max-width: none !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-wrap: pretty;
+  }
+}
+
+/* Titolo ecosistema su 1-2 righe */
+#ecosistema .section-header-stack {
+  max-width: none;
+}
+
+#ecosistema .section-title {
+  max-width: 100%;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* "Hardware e Start-up Guidato" su una singola riga */
+#ecosistema .bento-bottom .bento-title {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  #ecosistema .bento-bottom .bento-title {
+    white-space: normal;
+    font-size: 1.05rem;
+  }
+}
+
+#soluzioni .showcase-hud {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+#soluzioni .showcase-caption {
+  max-width: min(68ch, 100%);
+  flex: 1 1 auto;
+}
+
+#soluzioni .caption-sub {
+  max-width: 64ch;
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px rgba(15, 23, 42, 0.55);
+}
+
+@media (min-width: 1025px) {
+  #soluzioni .showcase-hud {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  #soluzioni .showcase-caption {
+    flex: 1 1 auto;
+    max-width: none !important;
+    min-width: 0;
+  }
+
+  #soluzioni .showcase-controls {
+    flex-shrink: 0;
+  }
+
+  #soluzioni .caption-title {
+    max-width: none !important;
+    white-space: nowrap;
+  }
+
+  #soluzioni .caption-sub {
+    max-width: none !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  #soluzioni .caption-title,
+  #soluzioni .caption-sub {
+    white-space: normal;
+  }
+}
+
+main {
+  position: relative;
+}
+
+
+.mobile-motion-bg {
+  z-index: 0 !important;
+}
+main > section,
+.hero-grid,
+.config-panel {
+  position: relative;
+  z-index: 1;
+}
+
+#hero.hero .hero-config-panel .config-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+}
+#hero.hero .hero-config-panel .config-label-row .config-label,
+#hero.hero .hero-config-panel .config-label-row .config-hint {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#hero.hero .hero-config-panel .config-hint {
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: right;
+}
+
+#hero.hero .hero-config-panel {
+  overflow: visible;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:hover::after,
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:focus-visible::after {
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(100% + 8px) !important;
+    width: max-content !important;
+    max-width: min(280px, 100%) !important;
+    transform: translateX(-50%) !important;
+  }
+}
+@media (max-width: 768px), (hover: none) {
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:hover::after,
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:focus-visible::after {
+    content: none !important;
+  }
+  #hero.hero .hero-config-panel .config-hint {
+    text-align: left;
+    flex: 1 1 100%;
+  }
+  #hero.hero .hero-config-panel .option-row,
+  #hero.hero .hero-config-panel .option-row[data-group="infra"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 420px) {
+  #hero.hero .hero-config-panel .option-row,
+  #hero.hero .hero-config-panel .option-row[data-group="infra"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Allineamento mobile (<= 768px) a Vision e Bistrò */
+@media (max-width: 768px) {
+  html,
+  body,
+  #root,
+  main {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #hero.hero .hero-config-panel .config-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    min-width: 0;
+  }
+
+  /* Mantiene la riga coerente con gli altri configuratori senza far debordare il pannello */
+  #hero.hero .hero-config-panel .config-hint {
+    display: block;
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #hero.hero .hero-config-panel .option-row,
+  #hero.hero .hero-config-panel .option-row[data-group="infra"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Background animato sempre sotto al contenuto, mai sopra */
+.mobile-motion-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: rgba(57, 123, 117, 0.16);
+}
+
+.mobile-motion-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+header,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+main > section {
+  position: relative;
+  z-index: 1;
+}
+
+main > section:not(#hero) {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+/* Configuratore: riga etichetta + anteprima sempre contenuta */
+#hero.hero .hero-config-panel {
+  overflow: visible;
+}
+
+#hero.hero .hero-config-panel .config-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+  min-width: 0;
+}
+
+#hero.hero .hero-config-panel .config-label,
+#hero.hero .hero-config-panel .config-hint {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#hero.hero .hero-config-panel .config-hint {
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: right;
+}
+
+/* Tooltip solo su desktop con mouse */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:hover::after,
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:focus-visible::after {
+    left: 50%;
+    right: auto;
+    bottom: calc(100% + 8px);
+    width: max-content;
+    max-width: min(280px, 100%);
+    transform: translateX(-50%);
+  }
+}
+
+/* Responsive mobile */
+@media (max-width: 768px), (hover: none) {
+  html, body, #root, main {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:hover::after,
+  #hero.hero .hero-config-panel .choice-btn[data-sub]:focus-visible::after {
+    content: none;
+  }
+
+  #hero.hero .hero-config-panel .config-hint {
+    flex: 1 1 100%;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #hero.hero .hero-config-panel .option-row,
+  #hero.hero .hero-config-panel .option-row[data-group="infra"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  #hero.hero .hero-config-panel .option-row,
+  #hero.hero .hero-config-panel .option-row[data-group="infra"] {
+    grid-template-columns: 1fr;
+  }
+}

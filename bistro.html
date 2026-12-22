@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>IPos Bistrò — Software per Bar, Bistrò e Ristorazione Veloce |
+            BBC Technologies</title>
+        <meta name="description"
+            content="iPOS Bistrò di BBC Technologies: gestione sale e tavoli, comande, varianti e conti separati per bistrò, bar, bakery e locali." />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+            rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/vision.css">
+        <link rel="stylesheet" href="css/bistro-motion.css">
+        <link rel="stylesheet" href="css/bistro-theme.css">
+        <link rel="canonical" href="https://www.bbc-tech.com/ipos-suite/bistro">
+        <link rel="icon" type="image/webp"
+            href="IMG/loghi/Girella_multicolor.webp">
+    </head>
+    <body>
+        <div id="root">
+            <div class="grain-overlay" aria-hidden="true"></div>
+
+            <header
+                class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+                <div
+                    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+                    <!-- Brand Logo -> Torna alla Home -->
+                    <a href="index.html#verticali"
+                        class="flex items-center shrink-0 py-1"
+                        aria-label="Torna alla Home iPOS Suite">
+                        <img src="IMG/loghi/IPos_girella_multicolor.webp"
+                            alt="iPOS — Intelligent point of sale"
+                            class="vision-brand-logo">
+                    </a>
+
+                    <!-- Desktop Navigation -->
+                    <nav
+                        class="hidden xl:flex items-center gap-7 xl:gap-9 ml-8 text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap uppercase tracking-wider">
+                        <a href="index.html#verticali"
+                            class="hover:text-slate-900 transition-colors">Home</a>
+                        <a href="#soluzioni"
+                            class="text-[#2A52BE] hover:text-[#2A52BE] transition-colors"
+                            aria-current="page">Soluzioni</a>
+                        <a href="#confronto"
+                            class="hover:text-[#2A52BE] transition-colors">Confronto</a>
+                        <a href="#ecosistema"
+                            class="hover:text-[#2A52BE] transition-colors">Ecosistema</a>
+                        <a href="#configura"
+                            class="hover:text-[#2A52BE] transition-colors">Configura</a>
+                    </nav>
+
+                    <!-- 2 Azioni Destra -->
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <a href="simulatore.html"
+                            class="hidden sm:inline-flex group items-center justify-center px-4 py-2.5 rounded-xl bg-[#0EA5E9]/15 border border-[#0EA5E9]/40 text-slate-900 hover:bg-[#0EA5E9] hover:text-white transition-all font-black text-[11px] uppercase tracking-wider shadow-sm">
+                            <span
+                                class="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] group-hover:bg-white animate-pulse mr-1.5 transition-colors"></span>
+                            SIMULATORE LIVE
+                        </a>
+                        <button type="button" id="header-demo-btn"
+                            class="bg-slate-900 hover:bg-[#2A52BE] text-white font-bold text-[10px] sm:text-[11px] uppercase tracking-wider px-3.5 sm:px-5 py-2.5 rounded-xl transition-colors inline-flex items-center justify-center whitespace-nowrap shadow-sm cursor-pointer">
+                            Richiedi Demo
+                        </button>
+
+                        <!-- Hamburger Mobile -->
+                        <button id="mobile-menu-btn" type="button"
+                            aria-label="Apri menu" aria-expanded="false"
+                            aria-controls="mobile-menu"
+                            class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none transition-colors">
+                            <svg id="icon-menu" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="4" y1="6" x2="20" y2="6"></line>
+                                <line x1="4" y1="12" x2="20" y2="12"></line>
+                                <line x1="4" y1="18" x2="20" y2="18"></line>
+                            </svg>
+                            <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Mobile -->
+                <div id="mobile-menu"
+                    class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl xl:hidden flex-col p-6 space-y-4 text-xs font-bold uppercase tracking-wider text-slate-700 z-[9999]">
+                    <a href="index.html#verticali"
+                        class="text-[#2A52BE] py-1 transition-colors">← Torna
+                        alla Home</a>
+                    <a href="#soluzioni"
+                        class="text-[#2A52BE] py-1 transition-colors"
+                        aria-current="page">Soluzioni</a>
+                    <a href="#confronto"
+                        class="hover:text-[#2A52BE] py-1 transition-colors">Confronto</a>
+                    <a href="#ecosistema"
+                        class="hover:text-[#2A52BE] py-1 transition-colors">Ecosistema</a>
+                    <a href="#configura"
+                        class="hover:text-[#2A52BE] py-1 transition-colors">Configura</a>
+                    <div
+                        class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+                        <a href="simulatore.html"
+                            class="inline-flex items-center justify-center px-3 py-3 rounded-xl bg-[#0EA5E9]/15 border border-[#0EA5E9]/40 text-slate-900 font-black text-[11px] uppercase tracking-wider text-center">
+                            SIMULATORE
+                        </a>
+                        <button type="button" id="mobile-demo-btn"
+                            class="inline-flex items-center justify-center px-3 py-3 rounded-xl bg-slate-900 text-white font-bold text-[11px] uppercase tracking-wider text-center">
+                            Richiedi Demo
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="bistro-motion-bg" aria-hidden="true">
+                    <svg viewBox="0 0 1440 800" fill="none"
+                        preserveAspectRatio="xMidYMid slice">
+                        <path class="motion-wave-1"
+                            d="M-120 180 C 180 80, 420 340, 760 220 C 1080 110, 1280 280, 1580 160"
+                            stroke="currentColor" stroke-width="1.5" />
+                        <path class="motion-wave-2"
+                            d="M-140 420 C 220 560, 520 260, 860 440 C 1140 580, 1340 360, 1600 470"
+                            stroke="currentColor" stroke-width="1.5" />
+                        <path class="motion-wave-3"
+                            d="M-80 650 C 260 520, 560 720, 920 580 C 1180 480, 1360 660, 1580 560"
+                            stroke="currentColor" stroke-width="1.2" />
+                        <ellipse class="motion-ring" cx="1180" cy="220"
+                            rx="170" ry="95" stroke="currentColor"
+                            stroke-width="1.2" />
+                    </svg>
+                </div>
+                <!-- HERO -->
+                <section id="hero" class="hero">
+                    <div class="container hero-grid hero-with-config">
+
+                        <!-- COLONNA SINISTRA: Immagine sopra + Testo sotto -->
+                        <div class="hero-left-col">
+                            <div class="hero-stage">
+                                <div class="stage-tilt-wrap">
+                                    <img id="hero-stage-img"
+                                        alt="Postazione di cassa e dispositivi IPos Bistrò"
+                                        class="stage-hero-img"
+                                        src="IMG/IPos-Bistro/ipos-bistro.webp">
+                                    <div class="stage-caption-bar">
+                                        <span class="stage-caption-title"
+                                            id="stage-caption-title">IPos
+                                            Bistrò</span>
+                                        <span class="stage-caption-desc"
+                                            id="stage-caption-desc">Gestionale
+                                            completo per bar e ristorazione
+                                            veloce</span>
+                                    </div>
+                                </div>
+                                <div class="stage-shadow"
+                                    aria-hidden="true"></div>
+                            </div>
+
+                            <div class="hero-copy">
+                                <img
+                                    src="IMG/loghi/IPosBistrò_girella_multicolor.webp"
+                                    alt="IPos Bistrò"
+                                    class="hero-brand-logo"
+                                    width="1903"
+                                    height="472">
+                                <h1 class="hero-title">Il servizio veloce, dal
+                                    banco al tavolo.</h1>
+                                <p class="hero-sub">Con IPos Bistrò gestisci
+                                    sale e tavoli, comande, varianti e conti
+                                    separati in un solo flusso. Caffè al banco,
+                                    pranzo al tavolo, comande per settore con
+                                    stampe o kitchen monitor</p>
+                                <div class="hero-trust-strip">
+                                    <div class="trust-item">
+                                        <span class="trust-val">Sale &amp;
+                                            Tavoli</span>
+                                        <span class="trust-label">Mappa sala,
+                                            comande e conti separati</span>
+                                    </div>
+                                    <div class="trust-item">
+                                        <span class="trust-val">POS
+                                            Android/Palmari</span>
+                                        <span class="trust-label">Comanda al
+                                            tavolo e invio diretto in
+                                            cucina</span>
+                                    </div>
+                                    <div class="trust-item">
+                                        <span class="trust-val">Italia</span>
+                                        <span class="trust-label">Start-up nel
+                                            locale e assistenza tecnica
+                                            diretta</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COLONNA DESTRA: Configuratore -->
+                        <div class="config-panel hero-config-panel"
+                            id="configura">
+                            <div class="kicker-meta">
+                                <span>Progetto su Misura</span>
+                                <span class="meta-sep"
+                                    aria-hidden="true">·</span>
+                                <span>Demo personalizzata online o in
+                                    sede</span>
+                            </div>
+                            <h2 class="section-title">Configura il tuo
+                                locale.</h2>
+
+                            <!-- 1. TIPO DI LOCALE -->
+                            <div class="config-group">
+                                <div class="config-label-row">
+                                    <span class="config-label">Tipo di
+                                        Locale</span>
+                                    <span class="config-hint"
+                                        id="venue-sub-preview">Bistro</span>
+                                </div>
+                                <div class="venue-grid" data-group="venue"
+                                    role="group" aria-label="Tipo di Locale">
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Bar"
+                                        data-sub="Bar / Tabacchi / Bakery">Bar</button>
+
+                                    <button type="button" aria-pressed="true"
+                                        class="choice-btn venue-btn is-active"
+                                        data-val="Bistro"
+                                        data-sub="Bistro / Caffetteria con cucina">Bistro</button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Pizzeria"
+                                        data-sub="Pizzeria tradizionale / Gourmet">Pizzeria</button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Fast Food"
+                                        data-sub="Hamburgerie / Piadinerie / Pizza al taglio / Kebab / Poke">Fast
+                                        Food</button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Ristorante"
+                                        data-sub="Trattoria / Osteria / Etnico / Braceria / Steakhouse">Ristorante</button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Pub"
+                                        data-sub="Pub / Enoteca / Discopub">Pub</button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Rosticceria"
+                                        data-sub="Rosticceria / Gastronomia">Rosticceria</button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Strutture Turistiche"
+                                        data-sub="Agriturismo / Stabilimento balneare / Rifugio">Strutture
+                                        Turistiche</button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-val="Chiosco"
+                                        data-sub="Chiosco / Street Food">Chiosco</button>
+                                </div>
+                            </div>
+
+                            <!-- 2. STRUTTURA (selezione multipla) -->
+                            <div class="config-group">
+                                <div class="config-label-row">
+                                    <span class="config-label">Struttura</span>
+                                    <span class="config-hint">Selezione
+                                        multipla</span>
+                                </div>
+                                <div class="option-row" data-group="scale"
+                                    role="group" aria-label="Struttura">
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn"
+                                        data-val="Singolo Locale">Singolo
+                                        Locale</button>
+                                    <button type="button" aria-pressed="true"
+                                        class="choice-btn is-active"
+                                        data-val="2–5 Locali">2–5
+                                        Locali</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn"
+                                        data-val="Catena (6+)">Catena
+                                        (6+)</button>
+                                </div>
+                            </div>
+
+                            <!-- 3. SOLUZIONI & HARDWARE RICHIESTI (Selezione multipla) -->
+                            <div class="config-group">
+                                <div class="config-label-row">
+                                    <span class="config-label">Soluzioni &amp;
+                                        Hardware richiesti</span>
+                                    <span class="config-hint">Selezione
+                                        multipla</span>
+                                </div>
+                                <div class="option-grid-multi"
+                                    data-group="needs" role="group"
+                                    aria-label="Soluzioni e Hardware richiesti">
+                                    <button type="button" aria-pressed="true"
+                                        class="choice-btn multi-choice is-active"
+                                        data-val="IPos Bistro"
+                                        data-sub="Gestionale cassa">IPos Bistro</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="App mobile per ordini e pagamenti al tavolo">App
+                                        mobile ordini e pagamenti al
+                                        tavolo</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="PC o Tablet Cassa Android">PC
+                                        o Tablet Cassa Android</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Stampante Fiscale">Stampante
+                                        Fiscale</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="POS mobile per pagamenti e comande al tavolo">POS
+                                        mobile pagamenti e comande al
+                                        tavolo</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Stampante non fiscale per stampa comande">Stampante
+                                        non fiscale per comande</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Kitchen Monitor">Kitchen
+                                        Monitor</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Cerca persone da tavolo vibrante">Cerca
+                                        persone da tavolo vibrante</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Tablet per gestione tavoli e comande">Tablet
+                                        gestione tavoli e comande</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Bilancia integrata alla cassa">Bilancia
+                                        integrata alla cassa</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Kiosk pagamenti automatici">Kiosk
+                                        pagamenti automatici</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Cassetto rendiresto automatico">Cassetto
+                                        rendiresto automatico</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Lettore codici">Lettore
+                                        codici</button>
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Contapersone Vision AI">Contapersone
+                                        Vision AI</button>
+                                </div>
+                            </div>
+
+                            <div class="config-actions">
+                                <button type="button"
+                                    class="btn btn-primary btn-full"
+                                    id="config-demo-btn">Richiedi Demo
+                                    Personalizzata</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SHOWCASE SOLUZIONI (01 - 04) -->
+                <section id="soluzioni" class="showcase-pin">
+                    <div class="showcase-viewport" id="showcase-viewport">
+                        <div class="showcase-frames" id="showcase-frames">
+                            <figure class="showcase-frame" data-index="0">
+                                <img
+                                    alt="IPos Bistrò al centro del locale"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Bistro/showcase-01-ipos-bistro.webp">
+                            </figure>
+                            <figure class="showcase-frame is-active"
+                                data-index="1">
+                                <img
+                                    alt="Comande al tavolo in mobilità"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Bistro/showcase-02-comande-mobilita.webp">
+                            </figure>
+                            <figure class="showcase-frame" data-index="2">
+                                <img
+                                    alt="Conti separati e analytics"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Bistro/showcase-03-conti-separati.webp">
+                            </figure>
+                            <figure class="showcase-frame" data-index="3">
+                                <img
+                                    alt="Barriera cassa chiavi in mano con registratore telematico e scanner"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Bistro/showcase-04-hardware-assistenza.webp">
+                            </figure>
+                        </div>
+                        <div class="showcase-hud">
+                            <div class="showcase-caption" id="showcase-caption">
+                                <span class="caption-index"
+                                    id="caption-index">02 / 04 · BBC
+                                    Technologies</span>
+                                <h2 class="caption-title"
+                                    id="caption-title">Comande al tavolo in
+                                    mobilità</h2>
+                                <p class="caption-sub"
+                                    id="caption-sub">Prendi l'ordine dal
+                                    palmare: varianti, note e uscite arrivano
+                                    subito in cucina e al bar.</p>
+                            </div>
+                            <div class="showcase-controls" role="tablist"
+                                aria-label="Fasi soluzioni BBC Technologies">
+                                <button type="button" role="tab"
+                                    aria-selected="false" class="stage-dot"
+                                    data-slide="0">01</button>
+                                <button type="button" role="tab"
+                                    aria-selected="true"
+                                    class="stage-dot is-active"
+                                    data-slide="1">02</button>
+                                <button type="button" role="tab"
+                                    aria-selected="false" class="stage-dot"
+                                    data-slide="2">03</button>
+                                <button type="button" role="tab"
+                                    aria-selected="false" class="stage-dot"
+                                    data-slide="3">04</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONFRONTO PRIMA / DOPO -->
+                <section id="confronto" class="comparison-section">
+                    <div class="container comparison-grid">
+                        <div class="comparison-wrap" id="comparison-wrap">
+                            <div class="comparison-layer">
+                                <img
+                                    alt="Banco con comande scritte a mano"
+                                    class="comparison-img"
+                                    src="IMG/IPos-Bistro/confronto-prima-cartaceo.webp">
+                                <span
+                                    class="comparison-label comparison-label-right">Prima
+                                    · Comande cartacee</span>
+                            </div>
+                            <div class="comparison-layer comparison-after"
+                                id="comparison-after"
+                                style="clip-path: inset(0px 48% 0px 0px);">
+                                <img
+                                    alt="Bistrò digitalizzato con IPos Bistrò"
+                                    class="comparison-img"
+                                    src="IMG/IPos-Bistro/confronto-dopo-digitale.webp">
+                                <span
+                                    class="comparison-label comparison-label-left">Dopo
+                                    · Ecosistema BBC</span>
+                            </div>
+                            <div class="comparison-handle"
+                                id="comparison-handle" role="slider"
+                                tabindex="0"
+                                aria-label="Confronta gestione tradizionale e gestione digitale"
+                                aria-valuemin="4" aria-valuemax="96"
+                                aria-valuenow="52" style="left: 52%;">
+                                <div class="handle-line"></div>
+                                <div class="handle-knob">
+                                    <svg width="18" height="18"
+                                        viewBox="0 0 256 256" fill="none"
+                                        aria-hidden="true">
+                                        <polyline
+                                            points="176 144 208 176 176 208"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"></polyline>
+                                        <line x1="48" y1="176" x2="208" y2="176"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"></line>
+                                        <polyline points="80 112 48 80 80 48"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"></polyline>
+                                        <line x1="208" y1="80" x2="48" y2="80"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"></line>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-copy">
+                            <div class="kicker-meta">
+                                <span>Impatto Operativo</span>
+                                <span class="meta-sep"
+                                    aria-hidden="true">·</span>
+                                <span>Dal banco alla contabilità</span>
+                            </div>
+                            <h2 class="section-title">Meno attese al banco, più
+                                coperti serviti.</h2>
+                            <p class="section-sub">Elimina i foglietti tra sala,
+                                cucina e cassa. Ogni comanda aggiorna in
+                                automatico conto del tavolo, magazzino
+                                ingredienti e corrispettivi telematici.</p>
+                            <div class="segmented-control" role="tablist"
+                                aria-label="Vista confronto operativo">
+                                <button type="button" role="tab"
+                                    class="seg-btn is-active" data-pos="82"
+                                    aria-selected="true">Ecosistema BBC</button>
+                                <button type="button" role="tab" class="seg-btn"
+                                    data-pos="18" aria-selected="false">Gestione
+                                    Cartacea</button>
+                            </div>
+                            <div class="proof-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">-40%</span>
+                                    <span class="metric-label">Tempo medio di
+                                        attesa tra ordine e uscita del
+                                        piatto</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">100%</span>
+                                    <span class="metric-label">Tracciabilità di
+                                        comande, varianti e corrispettivi
+                                        telematici</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BENTO ECOSISTEMA -->
+                <section id="ecosistema" class="bento-section">
+                    <div class="container">
+                        <div class="section-header-stack">
+                            <div class="kicker-meta">
+                                <span>Architettura Integrata</span>
+                                <span class="meta-sep"
+                                    aria-hidden="true">·</span>
+                                <span>Food &amp; Hospitality</span>
+                            </div>
+                            <h2 class="section-title">Un solo ecosistema, dalla
+                                cucina alla sala.</h2>
+                        </div>
+                        <div class="bento-grid">
+                            <article class="bento-tile bento-tall">
+                                <img
+                                    alt="01. Sale, Tavoli e Conti Separati"
+                                    class="bento-img"
+                                    src="IMG/IPos-Bistro/ecosistema-01-sale-tavoli.webp">
+                                <div class="bento-footer">
+                                    <h3 class="bento-title">Sale, Tavoli e Conti
+                                        Separati</h3>
+                                    <p class="bento-sub">Mappa sala interattiva,
+                                        spostamento e unione tavoli, conti
+                                        divisi per persona o per prodotto e
+                                        incasso rapido al banco.</p>
+                                </div>
+                            </article>
+                            <article class="bento-tile bento-top">
+                                <img
+                                    alt="02. Menu, Varianti e Analytics"
+                                    class="bento-img"
+                                    src="IMG/IPos-Bistro/ecosistema-02-menu-analytics.webp">
+                                <div class="bento-footer">
+                                    <h3 class="bento-title">Menu, Varianti e
+                                        Analytics</h3>
+                                    <p class="bento-sub">Menu con varianti e
+                                        ingredienti, report su fasce orarie,
+                                        piatti più venduti e marginalità.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROPOSTA A: CTA DI CHIUSURA -->
+                <section class="py-12 md:py-16">
+                    <div class="container">
+                        <div class="rounded-3xl border border-black/10 bg-white px-6 py-8 md:px-10 md:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-sm">
+                            <div class="space-y-2 max-w-2xl">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#a45f43]">Avviamento chiavi in mano</p>
+                                <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">Porta IPos Bistrò nel tuo locale.</h2>
+                                <p class="text-sm md:text-base text-slate-600">Installazione, importazione menu e assistenza tecnica diretta in Italia, con configurazione su misura per banco, sala e cucina.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                                <a href="#configura" class="btn btn-ghost">Rivedi configurazione</a>
+                                <button type="button" class="btn btn-primary" onclick="document.getElementById('header-demo-btn')?.click()">Richiedi Demo</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer id="azienda"
+                class="bg-white pt-12 md:pt-20 pb-12 md:pb-16 px-6 sm:px-8 md:px-12 lg:px-16 border-t border-black/10 text-[11px] font-medium tracking-wider text-neutral-500 relative">
+                <div class="max-w-[1920px] mx-auto text-left">
+                    <div
+                        class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 border-b border-black/10 pb-12 md:pb-16 text-left">
+
+                        <!-- Colonna 1: SCOPRI -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Scopri</h3>
+                            <ul
+                                class="space-y-2 uppercase text-[10px] font-bold tracking-widest text-neutral-600">
+                                <li><a href="index.html"
+                                        class="text-[#2A52BE] hover:text-black transition-colors">←
+                                        Home IPos Suite</a></li>
+                                <li><a href="index.html#ecosistema"
+                                        class="hover:text-black transition-colors">Ecosistema
+                                        IPos</a></li>
+                                <li><a href="index.html#architecture"
+                                        class="hover:text-black transition-colors">Architettura</a></li>
+                                <li><a href="index.html#front-end"
+                                        class="hover:text-black transition-colors">Front-End</a></li>
+                                <li><a href="index.html#back-office"
+                                        class="hover:text-black transition-colors">Back-Office</a></li>
+                                <li><a href="https://www.bbc-tech.com"
+                                        target="_blank" rel="noopener"
+                                        class="hover:text-black transition-colors">Sito
+                                        Aziendale</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Colonna 2: CONTATTI -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Contatti</h3>
+                            <div
+                                class="space-y-1.5 text-neutral-600 text-[10px] leading-relaxed">
+                                <p><strong
+                                        class="text-black font-bold">E-mail:</strong>
+                                    <a href="mailto:Sales@bbctech.it"
+                                        class="hover:underline">Sales@bbctech.it</a></p>
+                                <p><strong
+                                        class="text-black font-bold">Tel:</strong>
+                                    +39 051 0826005</p>
+                                <p class="pt-1">Via Domenico Cimarosa,
+                                    101<br>40033 Casalecchio di Reno (BO)</p>
+                            </div>
+                        </div>
+
+                        <!-- Colonna 3: AREA LEGALE -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Area
+                                Legale</h3>
+                            <ul
+                                class="space-y-2 uppercase text-[10px] font-bold tracking-widest text-neutral-600">
+                                <li><a
+                                        href="https://www.bbc-tech.com/privacy-policy"
+                                        target="_blank" rel="noopener"
+                                        class="hover:text-black transition-colors">Privacy
+                                        Policy</a></li>
+                                <li><a
+                                        href="https://www.bbc-tech.com/cookie-policy"
+                                        target="_blank" rel="noopener"
+                                        class="hover:text-black transition-colors">Cookie
+                                        Policy</a></li>
+                                <li><a href="sitemap.xml"
+                                        class="hover:text-black transition-colors">Sitemap</a></li>
+                                <li><a href="#"
+                                        onclick="alert('Sezione in aggiornamento'); return false;"
+                                        class="hover:text-black transition-colors cursor-pointer">Note
+                                        Legali</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Colonna 4: SOCIAL -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Social</h3>
+                            <div
+                                class="flex flex-wrap gap-2.5 pt-1 justify-start">
+                                <a
+                                    href="https://www.facebook.com/bbctechnologiessrl/"
+                                    target="_blank" rel="noopener"
+                                    aria-label="Facebook"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><path
+                                            d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/company/12620704/"
+                                    target="_blank" rel="noopener"
+                                    aria-label="LinkedIn"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><path
+                                            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect
+                                            x="2" y="9" width="4"
+                                            height="12"></rect><circle cx="4"
+                                            cy="4" r="2"></circle></svg>
+                                </a>
+                                <a
+                                    href="https://www.instagram.com/bbctechnologiessrl/"
+                                    target="_blank" rel="noopener"
+                                    aria-label="Instagram"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><rect
+                                            x="2" y="2" width="20" height="20"
+                                            rx="5" ry="5"></rect><path
+                                            d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line
+                                            x1="17.5" y1="6.5" x2="17.51"
+                                            y2="6.5"></line></svg>
+                                </a>
+                                <a
+                                    href="https://www.youtube.com/channel/UCnpYb5AzAyIra9X0Y9Q9moQ/featured"
+                                    target="_blank" rel="noopener"
+                                    aria-label="YouTube"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><path
+                                            d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon
+                                            points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="text-center space-y-2 text-[9px] md:text-[10px] text-neutral-500 pt-16 md:pt-20">
+                        <p
+                            class="font-black text-neutral-800 tracking-[0.2em] uppercase">
+                            © 2026 BY BBC TECHNOLOGIES S.R.L. VIA DOMENICO
+                            CIMAROSA 101, CASALECCHIO DI RENO (BO)
+                        </p>
+                        <p class="tracking-wide">
+                            P.IVA 00653941203 — Codice fiscale e numero
+                            d'iscrizione del Registro delle Imprese di Bologna
+                            n. 03720160377
+                        </p>
+                    </div>
+                </div>
+            </footer>
+
+            <!-- DRAWER RICHIESTA DEMO -->
+            <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+            <aside class="demo-drawer" id="demo-drawer" role="dialog"
+                aria-modal="true" aria-labelledby="drawer-title" hidden>
+                <div class="drawer-header">
+                    <h2 id="drawer-title" class="drawer-title">Richiedi una
+                        Demo</h2>
+                    <button type="button" class="icon-btn" id="drawer-close"
+                        aria-label="Chiudi pannello richiesta demo">
+                        <svg width="18" height="18" viewBox="0 0 256 256"
+                            fill="none" aria-hidden="true">
+                            <line x1="200" y1="56" x2="56" y2="200"
+                                stroke="currentColor" stroke-width="22"
+                                stroke-linecap="round"></line>
+                            <line x1="200" y1="200" x2="56" y2="56"
+                                stroke="currentColor" stroke-width="22"
+                                stroke-linecap="round"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="drawer-body">
+                    <div class="drawer-config-box">
+                        <span class="drawer-config-kicker">Configurazione
+                            allegata alla richiesta</span>
+                        <span class="drawer-config-main"
+                            id="drawer-cfg-main">IPos Bistrò · 2–5 Locali</span>
+                        <span class="drawer-config-meta"
+                            id="drawer-cfg-meta">Kit Hardware + Cassa — Start-up
+                            guidato e importazione anagrafiche esistenti</span>
+                    </div>
+                    <form class="demo-form" id="vision-demo-form">
+                        <div class="form-field">
+                            <label for="demo-name" class="form-label">Nome e
+                                Cognome</label>
+                            <input id="demo-name" class="form-input"
+                                placeholder="Es. Marco Bellini" required
+                                type="text">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-company" class="form-label">Centro
+                                Locale / Azienda</label>
+                            <input id="demo-company" class="form-input"
+                                placeholder="Es. Bistrò Centro Bologna" required
+                                type="text">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-email" class="form-label">Email
+                                Aziendale</label>
+                            <input id="demo-email" class="form-input"
+                                placeholder="nome@bistro.it" required
+                                type="email">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-phone"
+                                class="form-label">Telefono</label>
+                            <input id="demo-phone"
+                                class="form-input tabular-nums"
+                                placeholder="+39 051 ..." required type="tel">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-notes" class="form-label">Esigenze
+                                specifiche (opzionale)</label>
+                            <textarea id="demo-notes" class="form-textarea"
+                                placeholder="Es. Numero tavoli, postazioni cassa, palmari per comanda..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full"
+                            id="demo-submit-btn">Prenota Dimostrazione</button>
+                    </form>
+                    <div class="drawer-contact-note tabular-nums">
+                        Preferisci un contatto telefonico diretto? Chiama la
+                        sede BBC Technologies al <strong>+39 051 082
+                            6005</strong> (Via Domenico Cimarosa 101,
+                        Casalecchio di Reno, BO).
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <script>
+  (function () {
+    // 1. Hero Module Tabs
+    var heroModules = [
+      { title: "IPos Bistrò", desc: "Gestionale completo per bar e ristorazione, facile da usare.", img: "IMG/IPos-Bistro/ipos-bistro.webp" },
+      { title: "Comanda Mobile", desc: "Ordini al tavolo, invio comanda per settore, pagamenti al tavolo.", img: "IMG/IPos-Bistro/comanda-mobile.webp" },
+      { title: "Suite + Analytics", desc: "Integrato con tutti i pagamenti, bilance e reportistica analitica.", img: "IMG/IPos-Bistro/suite-analytics.webp" }
+    ];
+    document.querySelectorAll('.module-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var idx = Number(tab.getAttribute('data-mod')) || 0;
+        var item = heroModules[idx];
+        if (!item) return;
+        document.querySelectorAll('.module-tab').forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        var heroImg = document.getElementById('hero-stage-img');
+        var capTitle = document.getElementById('stage-caption-title');
+        var capDesc = document.getElementById('stage-caption-desc');
+        if (heroImg) heroImg.src = item.img;
+        if (capTitle) capTitle.textContent = item.title;
+        if (capDesc) capDesc.textContent = item.desc;
+      });
+    });
+
+    var slides = [
+      { idx: "01 / 04 · BBC Technologies", title: "IPos Bistrò al centro del locale", sub: "Cassa veloce al banco, mappa sala, menu con varianti e corrispettivi telematici sempre in regola." },
+      { idx: "02 / 04 · BBC Technologies", title: "Comande e pagamenti al tavolo in mobilità", sub: "Ordini dal palmare: varianti e note subito in cucina e al bar.\nFai pagare i tuoi clienti comodamente al tavolo" },
+      { idx: "03 / 04 · BBC Technologies", title: "Conti separati e analytics", sub: "Dividi il conto per persona o per prodotto e monitora incassi, fasce orarie e piatti più venduti." },
+      { idx: "04 / 04 · BBC Technologies", title: "Hardware e assistenza in tutta Italia", sub: "Casse touch, stampanti comande, registratori telematici e avviamento sul campo con i nostri tecnici." }
+    ];
+
+    function setShowcaseSlide(s) {
+      s = Number(s) || 0;
+      if (!slides[s]) return;
+      var dots = document.querySelectorAll('.stage-dot');
+      dots.forEach(function (d) {
+        var active = Number(d.getAttribute('data-slide')) === s;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.showcase-frame').forEach(function (f, i) {
+        f.classList.toggle('is-active', i === s);
+      });
+      var cIdx = document.getElementById('caption-index');
+      var cTitle = document.getElementById('caption-title');
+      var cSub = document.getElementById('caption-sub');
+      if (cIdx) cIdx.textContent = slides[s].idx;
+      if (cTitle) cTitle.textContent = slides[s].title;
+      if (cSub) cSub.textContent = slides[s].sub;
+    }
+
+    document.querySelectorAll('.stage-dot').forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        setShowcaseSlide(dot.getAttribute('data-slide'));
+      });
+    });
+
+    // Allinea subito lo showcase alla slide 01 all'apertura
+    setShowcaseSlide(0);
+
+    // 3. Slider Confronto Prima / Dopo
+    var compWrap = document.getElementById('comparison-wrap');
+    var compAfter = document.getElementById('comparison-after');
+    var compHandle = document.getElementById('comparison-handle');
+    if (compWrap && compAfter && compHandle) {
+      var comparisonLabels = compWrap.querySelectorAll('.comparison-label');
+      comparisonLabels.forEach(function (label) {
+        compWrap.appendChild(label);
+      });
+      var comparisonPct = 52;
+      function setComparison(pct) {
+        pct = Math.max(4, Math.min(96, pct));
+        comparisonPct = pct;
+        compAfter.style.clipPath = 'inset(0px ' + (100 - pct) + '% 0px 0px)';
+        compHandle.style.left = pct + '%';
+        compHandle.setAttribute('aria-valuenow', Math.round(pct));
+      }
+      compHandle.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 10 : 1;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          setComparison(comparisonPct - step);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          setComparison(comparisonPct + step);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          setComparison(4);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          setComparison(96);
+        }
+      });
+      var dragging = false;
+      function updateFromPointer(clientX) {
+        var rect = compWrap.getBoundingClientRect();
+        var pct = ((clientX - rect.left) / rect.width) * 100;
+        setComparison(pct);
+      }
+      compWrap.addEventListener('pointerdown', function (e) { dragging = true; updateFromPointer(e.clientX); });
+      window.addEventListener('pointermove', function (e) { if (dragging) updateFromPointer(e.clientX); });
+      window.addEventListener('pointerup', function () { dragging = false; });
+      document.querySelectorAll('.seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.seg-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          setComparison(Number(btn.getAttribute('data-pos')) || 52);
+        });
+      });
+    }
+
+    // 4. Configuratore aggiornato (Selezione multipla su Tipo Locale, Struttura e Soluzioni & Hardware)
+    var venueButtons = document.querySelectorAll('.venue-grid .venue-btn');
+    var venueSubPreview = document.getElementById('venue-sub-preview');
+    var scaleChoices = document.querySelectorAll('.option-row[data-group="scale"] .choice-btn');
+    var multiBtns = document.querySelectorAll('.option-grid-multi .multi-choice');
+
+    function getSelectedValues(selector) {
+      var values = Array.from(document.querySelectorAll(selector))
+        .map(function (el) {
+          return el.getAttribute('data-val');
+        })
+        .filter(Boolean);
+      return Array.from(new Set(values));
+    }
+
+    var cfgState = {
+      venues: getSelectedValues('.venue-grid .venue-btn.is-active'),
+      scales: getSelectedValues('.option-row[data-group="scale"] .choice-btn.is-active'),
+      needs: getSelectedValues('.option-grid-multi .multi-choice.is-active')
+    };
+
+    function getDefaultVenuePreviewText() {
+      var activeVenues = Array.from(document.querySelectorAll('.venue-grid .venue-btn.is-active'));
+      if (!activeVenues.length) return "Nessun tipo selezionato";
+      var lastBtn = activeVenues[activeVenues.length - 1];
+      return lastBtn.getAttribute('data-sub') || lastBtn.getAttribute('data-val');
+    }
+
+    function getVenuesSummaryText() {
+      var activeVenues = Array.from(document.querySelectorAll('.venue-grid .venue-btn.is-active'));
+      if (!activeVenues.length) return "Nessun tipo di locale selezionato";
+      return activeVenues.map(function (btn) {
+        var val = btn.getAttribute('data-val');
+        var sub = btn.getAttribute('data-sub');
+        return sub ? (val + " [" + sub + "]") : val;
+      }).join(", ");
+    }
+
+    function getScalesSummaryText() {
+      return cfgState.scales.length ? cfgState.scales.join(", ") : "Nessuna struttura selezionata";
+    }
+
+    function getNeedsSummaryText() {
+      return cfgState.needs.length ? cfgState.needs.join(", ") : "Nessuna voce selezionata";
+    }
+
+    function aggiornaRiepilogoDrawer() {
+      var drawerMain = document.getElementById('drawer-cfg-main');
+      var drawerMeta = document.getElementById('drawer-cfg-meta');
+
+      if (drawerMain) {
+        var mainVenues = cfgState.venues.length ? cfgState.venues.join(", ") : "Locale da definire";
+        var mainScales = cfgState.scales.length ? cfgState.scales.join(", ") : "Struttura da definire";
+        drawerMain.textContent = mainVenues + " · " + mainScales;
+      }
+
+      if (drawerMeta) {
+        drawerMeta.textContent =
+          "Dettaglio locali: " + getVenuesSummaryText() +
+          " — Soluzioni & Hardware: " + getNeedsSummaryText();
+      }
+
+      var cfgScaleLabel = document.getElementById('cfg-scale-label');
+      var cfgTitle = document.getElementById('cfg-title');
+      if (cfgScaleLabel) cfgScaleLabel.textContent = getScalesSummaryText();
+      if (cfgTitle) {
+        cfgTitle.textContent =
+          (cfgState.venues.length ? cfgState.venues.join(", ") : "IPos Bistrò") +
+          " — " +
+          getScalesSummaryText();
+      }
+    }
+
+    // Tipo di Locale: hover per sottocategorie + click per selezione multipla
+    venueButtons.forEach(function (btn) {
+      btn.addEventListener('mouseenter', function () {
+        if (venueSubPreview) {
+          venueSubPreview.textContent = btn.getAttribute('data-sub') || btn.getAttribute('data-val');
+        }
+      });
+
+      btn.addEventListener('mouseleave', function () {
+        if (venueSubPreview) {
+          venueSubPreview.textContent = getDefaultVenuePreviewText();
+        }
+      });
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var nowActive = !btn.classList.contains('is-active');
+        btn.classList.toggle('is-active', nowActive);
+        btn.setAttribute('aria-pressed', String(nowActive));
+
+        cfgState.venues = getSelectedValues('.venue-grid .venue-btn.is-active');
+        if (venueSubPreview) {
+          venueSubPreview.textContent = nowActive
+            ? (btn.getAttribute('data-sub') || btn.getAttribute('data-val'))
+            : getDefaultVenuePreviewText();
+        }
+        aggiornaRiepilogoDrawer();
+      });
+    });
+
+    // Struttura: selezione multipla
+    scaleChoices.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var nowActive = !btn.classList.contains('is-active');
+        btn.classList.toggle('is-active', nowActive);
+        btn.setAttribute('aria-pressed', String(nowActive));
+
+        cfgState.scales = getSelectedValues('.option-row[data-group="scale"] .choice-btn.is-active');
+        aggiornaRiepilogoDrawer();
+      });
+    });
+
+    // Soluzioni & Hardware: selezione multipla
+    multiBtns.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        var nowActive = !btn.classList.contains('is-active');
+        btn.classList.toggle('is-active', nowActive);
+        btn.setAttribute('aria-pressed', String(nowActive));
+
+        cfgState.needs = getSelectedValues('.option-grid-multi .multi-choice.is-active');
+        aggiornaRiepilogoDrawer();
+      }, true);
+    });
+
+    if (venueSubPreview) {
+      venueSubPreview.textContent = getDefaultVenuePreviewText();
+    }
+    aggiornaRiepilogoDrawer();
+
+    // 5. Drawer Demo & Tema
+    var drawer = document.getElementById('demo-drawer');
+    var backdrop = document.getElementById('drawer-backdrop');
+    function openDrawer() {
+      aggiornaRiepilogoDrawer();
+      if (drawer) drawer.hidden = false;
+      if (backdrop) backdrop.hidden = false;
+    }
+    function closeDrawer() {
+      if (drawer) drawer.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+    }
+
+    var headerDemoBtn = document.getElementById('header-demo-btn');
+    var configDemoBtn = document.getElementById('config-demo-btn');
+    var drawerCloseBtn = document.getElementById('drawer-close');
+    if (headerDemoBtn) headerDemoBtn.addEventListener('click', openDrawer);
+    if (configDemoBtn) configDemoBtn.addEventListener('click', openDrawer);
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+    var demoForm = document.getElementById('vision-demo-form');
+    if (demoForm) {
+      demoForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (document.getElementById('demo-name') || {}).value || '';
+        var company = (document.getElementById('demo-company') || {}).value || '';
+        var email = (document.getElementById('demo-email') || {}).value || '';
+        var phone = (document.getElementById('demo-phone') || {}).value || '';
+        var notes = (document.getElementById('demo-notes') || {}).value || '';
+
+        var subject = encodeURIComponent(
+          'Richiesta Demo IPos Bistrò — ' + (company || (cfgState.venues.join(', ') || 'Locale'))
+        );
+        var body = encodeURIComponent(
+          'Tipo Locale: ' + getVenuesSummaryText() + '\n' +
+          'Struttura: ' + getScalesSummaryText() + '\n' +
+          'Soluzioni & Hardware: ' + getNeedsSummaryText() + '\n' +
+          'Referente: ' + name + '\n' +
+          'Azienda: ' + company + '\n' +
+          'Email: ' + email + '\n' +
+          'Telefono: ' + phone + '\n' +
+          'Note: ' + notes
+        );
+        window.location.href = 'mailto:Sales@bbctech.it?subject=' + subject + '&body=' + body;
+        closeDrawer();
+      });
+    }
+
+    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuIcon = document.getElementById('icon-menu');
+    var closeIcon = document.getElementById('icon-close');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex', !isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        if (menuIcon) menuIcon.classList.toggle('hidden', !isHidden);
+        if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          mobileMenu.classList.remove('flex');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          if (menuIcon) menuIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        });
+      });
+    }
+
+    var mobileDemoBtn = document.getElementById('mobile-demo-btn');
+    if (mobileDemoBtn) {
+      mobileDemoBtn.addEventListener('click', function () {
+        if (mobileMenu) {
+          mobileMenu.classList.add('hidden');
+          mobileMenu.classList.remove('flex');
+        }
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        if (menuIcon) menuIcon.classList.remove('hidden');
+        if (closeIcon) closeIcon.classList.add('hidden');
+        openDrawer();
+      });
+    }
+
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var html = document.documentElement;
+        var dark = html.getAttribute('data-theme') === 'dark';
+        html.setAttribute('data-theme', dark ? 'light' : 'dark');
+        themeBtn.textContent = dark ? 'Tema Scuro' : 'Tema Chiaro';
+      });
+    }
+  })();
+</script>
+        <script src="js/bistro-motion.js" defer></script>
+    </body>
+</html>

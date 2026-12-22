@@ -1,0 +1,23 @@
+iPOS — Hero backgrounds differenziati
+
+Contenuto:
+- bistro.html / mobile.html / android.html
+- css/style.css e css/vision.css (fogli condivisi)
+- un foglio tema specifico per ogni pagina
+
+Intervento eseguito:
+- rimossi dalle tre Hero gli SVG con onde e anello condivisi con Vision
+- Bistrò: fondo caldo e neutro con alone terracotta molto tenue
+- Mobile: fondo verde-grigio chiaro con fasce diagonali trasparenti
+- Android: fondo blu-grigio con griglia modulare molto leggera
+- mantenuti testi, sezioni, layout, immagini e interazioni delle pagine
+
+Le immagini non sono incluse né modificate. Copiare la cartella IMG originale accanto alle pagine HTML, mantenendo i percorsi e i nomi già presenti.
+
+Struttura prevista:
+ iPOS/
+   android.html
+   bistro.html
+   mobile.html
+   css/
+   IMG/  (cartella originale del progetto)

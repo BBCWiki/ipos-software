@@ -1,0 +1,697 @@
+:root {
+  --accent: #a45f43;
+  --accent-hover: #844a34;
+  --accent-soft: #a45f431a;
+}
+:root[data-theme="dark"] {
+  --accent: #d08b68;
+  --accent-hover: #b97552;
+  --accent-soft: #d08b6829;
+}
+
+/* Unica definizione del layout iniziale. Caricare dopo gli altri fogli di stile. */
+main > #hero.hero {
+  --hero-space: clamp(32px, 4vw, 64px);
+  position: relative;
+  isolation: isolate;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: var(--hero-space) 0 clamp(64px, 6vw, 96px) !important;
+  margin: 0 !important;
+  overflow: clip !important;
+  scroll-margin-top: 96px;
+  background-color: #f7f5f2 !important;
+  background-image:
+    radial-gradient(ellipse 44% 68% at 84% 34%, rgba(164, 95, 67, .105), transparent 72%),
+    linear-gradient(118deg, #faf8f5 0%, #f4f5f6 58%, #f6f2ee 100%) !important;
+}
+#hero.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(48vw, 680px);
+  aspect-ratio: 1;
+  right: -6%;
+  top: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 132, 103, .075), transparent 68%);
+}
+#hero.hero *, #hero.hero *::before, #hero.hero *::after {
+  box-sizing: border-box;
+}
+#hero.hero .hero-grid.hero-with-config {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: clamp(24px, 3vw, 40px) !important;
+  width: calc(100% - 48px) !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+#hero.hero .hero-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#hero.hero .hero-stage, #hero.hero .hero-copy {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#hero.hero .stage-tilt-wrap {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  margin: 0 !important;
+  border-radius: 18px;
+  overflow: hidden;
+  transform: none !important;
+  box-shadow: 0 14px 32px -20px rgba(15, 23, 42, .25);
+  background: #e5e0da;
+}
+#hero.hero .stage-hero-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center;
+  border-radius: 0;
+  transform: none !important;
+}
+#hero.hero .stage-caption-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 4px;
+  padding: 30px 20px 16px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(15, 23, 42, .82));
+}
+#hero.hero .stage-caption-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
+#hero.hero .stage-caption-desc { font-size: 12px; line-height: 1.45; }
+#hero.hero .stage-shadow { display: none; }
+#hero.hero .hero-title {
+  margin: 0 0 16px !important;
+  font-size: clamp(32px, 3.25vw, 46px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.04em;
+  font-weight: 700;
+  color: #0f172a;
+  text-wrap: balance;
+}
+#hero.hero .hero-sub {
+  margin: 0 !important;
+  max-width: 60ch;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.65;
+  color: #526077;
+}
+#hero.hero .hero-trust-strip {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  width: 100%;
+  margin: 24px 0 0 !important;
+  padding: 18px 0 0 !important;
+  border-top: 1px solid rgba(15, 23, 42, .12);
+  align-items: start;
+}
+#hero.hero .trust-item { min-width: 0; margin: 0; padding: 0; border: 0; }
+#hero.hero .trust-val {
+  display: block;
+  font-size: 14px !important;
+  font-weight: 700;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+  color: #0f172a;
+}
+#hero.hero .trust-label {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: #526077;
+}
+#hero.hero .hero-config-panel {
+  position: relative;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: clamp(20px, 2vw, 28px) !important;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, .18);
+  scroll-margin-top: 96px;
+}
+#hero.hero .hero-config-panel .kicker-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #526077;
+}
+#hero.hero .hero-config-panel .section-title {
+  margin: 0 0 24px !important;
+  font-size: clamp(26px, 2.2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: #0f172a;
+}
+#hero.hero .hero-config-panel .config-group { margin: 0 0 20px !important; padding: 0; }
+#hero.hero .hero-config-panel .config-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+#hero.hero .hero-config-panel .config-label { margin: 0; font-size: 12px; line-height: 1.4; color: #526077; }
+#hero.hero .hero-config-panel .config-hint { font-size: 11px; line-height: 1.4; color: #526077; opacity: .85; }
+#hero.hero #venue-sub-preview { color: var(--accent); font-weight: 600; white-space: normal; }
+#hero.hero .hero-config-panel .venue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#hero.hero .hero-config-panel .choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  height: auto;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #dce0e5;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .65);
+  color: #526077;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#hero.hero .hero-config-panel .choice-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #0f172a;
+  font-weight: 600;
+}
+#hero.hero .hero-config-panel .choice-btn:hover { border-color: var(--accent); }
+#hero.hero .hero-config-panel .choice-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#hero.hero .hero-config-panel .venue-btn { position: relative; }
+#hero.hero .hero-config-panel .venue-btn[data-sub]::after {
+  content: attr(data-sub);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(240px, 70vw);
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #141922;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transform: translateX(-50%);
+}
+#hero.hero .hero-config-panel .venue-btn:nth-child(3n + 1)[data-sub]::after { left: 0; transform: none; }
+#hero.hero .hero-config-panel .venue-btn:nth-child(3n)[data-sub]::after { left: auto; right: 0; transform: none; }
+#hero.hero .hero-config-panel .venue-btn[data-sub]:hover::after,
+#hero.hero .hero-config-panel .venue-btn[data-sub]:focus-visible::after { opacity: 1; }
+#hero.hero .hero-config-panel .option-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#hero.hero .hero-config-panel .option-grid-multi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#hero.hero .hero-config-panel .choice-btn.multi-choice {
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 11.5px;
+}
+#hero.hero .hero-config-panel .config-actions { margin: 32px 0 0 !important; }
+#hero.hero .hero-config-panel .btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+#hero.hero .hero-config-panel .btn-full:hover { background: var(--accent-hover); }
+#hero.hero .hero-config-panel .btn-full:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:root[data-theme="dark"] #hero.hero {
+  background-color: #17191c !important;
+  background-image: radial-gradient(ellipse at 84% 34%, rgba(208, 139, 104, .12), transparent 72%), linear-gradient(118deg, #17191c, #211d1a) !important;
+}
+:root[data-theme="dark"] #hero.hero .hero-config-panel { background: rgba(26, 30, 36, .95); border-color: rgba(255, 255, 255, .12); }
+:root[data-theme="dark"] #hero.hero .hero-title,
+:root[data-theme="dark"] #hero.hero .trust-val,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .section-title,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .choice-btn.is-active { color: #f1f5f9; }
+:root[data-theme="dark"] #hero.hero .hero-sub,
+:root[data-theme="dark"] #hero.hero .trust-label,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .config-label,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .config-hint,
+:root[data-theme="dark"] #hero.hero .hero-config-panel .kicker-meta { color: #b6c2d2; }
+:root[data-theme="dark"] #hero.hero .hero-config-panel .choice-btn { background: rgba(255, 255, 255, .04); border-color: #475569; color: #cbd5e1; }
+:root[data-theme="dark"] #hero.hero .hero-config-panel .choice-btn.is-active { background: var(--accent-soft); border-color: var(--accent); }
+:root[data-theme="dark"] #hero.hero .hero-trust-strip { border-color: rgba(255, 255, 255, .12); }
+@media (max-width: 1024px) {
+  #hero.hero .hero-grid.hero-with-config { grid-template-columns: minmax(0, 1fr) !important; max-width: 760px !important; gap: 32px !important; }
+  #hero.hero .hero-left-col { gap: 24px; }
+}
+
+@media (max-width: 640px) {
+  #hero.hero .hero-grid.hero-with-config {
+    width: calc(100% - 32px) !important;
+    gap: 20px !important;
+  }
+
+  #hero.hero .hero-title {
+    font-size: clamp(28px, 7.5vw, 36px) !important;
+  }
+
+  #hero.hero .hero-trust-strip {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  #hero.hero .hero-config-panel {
+    padding: 18px 14px !important;
+  }
+
+  #hero.hero .hero-config-panel .section-title {
+    margin: 0 0 14px !important;
+  }
+
+  #hero.hero .hero-config-panel .config-group {
+    margin: 0 0 14px !important;
+  }
+
+  #hero.hero .hero-config-panel .venue-grid,
+  #hero.hero .hero-config-panel .option-grid-multi {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  #hero.hero .hero-config-panel .venue-grid .venue-btn:last-child:nth-child(odd),
+  #hero.hero .hero-config-panel .option-grid-multi .multi-choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  #hero.hero .hero-config-panel .choice-btn,
+  #hero.hero .hero-config-panel .choice-btn.multi-choice {
+    min-height: 38px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+}
+
+#soluzioni p {
+  white-space: pre-line;
+}
+
+.bistro-motion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: rgba(164, 95, 67, 0.22);
+}
+
+:root[data-theme="dark"] .bistro-motion-bg {
+  color: rgba(208, 139, 104, 0.22);
+}
+
+.bistro-motion-bg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bistro-motion-bg .motion-wave-1 {
+  animation: bistroWaveShiftA 14s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.bistro-motion-bg .motion-wave-2 {
+  animation: bistroWaveShiftB 18s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.bistro-motion-bg .motion-wave-3 {
+  animation: bistroWaveShiftA 22s ease-in-out infinite reverse;
+  transform-origin: center;
+}
+
+.bistro-motion-bg .motion-ring {
+  animation: bistroRingFloat 12s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes bistroWaveShiftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(-26px, 10px, 0px);
+  }
+}
+
+@keyframes bistroWaveShiftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(24px, -12px, 0px);
+  }
+}
+
+@keyframes bistroRingFloat {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-14px, 10px, 0px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bistro-motion-bg .motion-wave-1,
+  .bistro-motion-bg .motion-wave-2,
+  .bistro-motion-bg .motion-wave-3,
+  .bistro-motion-bg .motion-ring {
+    animation: none;
+  }
+}
+
+
+/* Ecosistema: due riquadri uniformi, senza lo spazio del box eliminato. */
+#ecosistema .bento-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: auto !important;
+  grid-template-areas: none !important;
+  grid-auto-rows: auto !important;
+  align-items: stretch !important;
+  gap: clamp(18px, 2vw, 28px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+#ecosistema .bento-grid > .bento-tile {
+  box-sizing: border-box;
+  position: relative;
+  grid-area: auto !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  display: flex !important;
+  align-items: flex-end;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 360px !important;
+  max-height: none !important;
+  aspect-ratio: 4 / 3;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: #17202c;
+}
+#ecosistema .bento-tile .bento-img {
+  border: 0 !important;
+  box-shadow: none !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center;
+}
+#ecosistema .bento-tile .bento-footer {
+  box-sizing: border-box;
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 64px clamp(20px, 2vw, 28px) 24px !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 12, 18, .78) 50%, rgba(8, 12, 18, .94) 100%) !important;
+  color: #fff;
+}
+#ecosistema .bento-title {
+  margin: 0 0 8px !important;
+  font-size: clamp(22px, 1.9vw, 28px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.025em;
+  color: #fff;
+  overflow-wrap: break-word;
+}
+#ecosistema .bento-sub {
+  margin: 0 !important;
+  max-width: 58ch;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: rgba(255, 255, 255, .9);
+  overflow-wrap: break-word;
+}
+@media (max-width: 900px) {
+  #ecosistema .bento-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #ecosistema .bento-grid > .bento-tile {
+    aspect-ratio: 16 / 10;
+    min-height: 320px !important;
+  }
+}
+@media (max-width: 480px) {
+  #ecosistema .bento-grid > .bento-tile {
+    aspect-ratio: 1;
+  }
+  #ecosistema .bento-tile .bento-footer {
+    padding: 56px 20px 20px !important;
+  }
+}
+
+/* Chiude definitivamente il vuoto sotto la foto su desktop */
+/* Riallinea il fondo delle due colonne su desktop facendo assorbire l'altezza extra alla foto */
+@media (min-width: 1025px) {
+  #hero.hero .hero-grid.hero-with-config {
+    align-items: stretch !important;
+  }
+
+  #hero.hero .hero-left-col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-self: stretch !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    height: auto !important;
+  }
+
+  #hero.hero .hero-stage {
+    position: relative !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 280px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #hero.hero .stage-tilt-wrap {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 280px !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+  }
+
+  #hero.hero .stage-hero-img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  #hero.hero .hero-copy {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+}
+
+/* Fix sovrapposizione titolo / immagine hero durante lo scroll su bistro.html */
+section#hero.hero .hero-left-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+section#hero.hero .hero-stage,
+section#hero.hero .stage-tilt-wrap,
+section#hero.hero .hero-copy {
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
+  translate: none !important;
+  will-change: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+main > #hero.hero .hero-copy > img.hero-brand-logo {
+  position: static !important;
+  display: block !important;
+  width: min(340px, 100%) !important;
+  min-width: 240px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 2px 0 14px !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  transform: none !important;
+}
+
+@media (max-width: 640px) {
+  main > #hero.hero .hero-copy > img.hero-brand-logo {
+    width: min(260px, 100%) !important;
+    min-width: 200px !important;
+    height: auto !important;
+    margin-bottom: 14px !important;
+  }
+}
+
+#hero.hero .hero-config-panel .multi-choice[data-sub] {
+  position: relative;
+}
+
+#hero.hero .hero-config-panel .multi-choice[data-sub]::after {
+  content: attr(data-sub);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(220px, 70vw);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #141922;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transform: translateX(-50%);
+  transition: opacity .16s ease;
+}
+
+#hero.hero .hero-config-panel .multi-choice[data-sub]:hover::after,
+#hero.hero .hero-config-panel .multi-choice[data-sub]:focus-visible::after {
+  opacity: 1;
+}
+
+/* Compatta gli spazi tra Confronto, Ecosistema e CTA finale su Bistrò */
+main > #confronto.comparison-section {
+  padding-block: clamp(32px, 4vw, 56px) !important;
+}
+
+main > #ecosistema.bento-section {
+  padding-block: clamp(28px, 3.5vw, 48px) !important;
+}
+
+main > #ecosistema.bento-section + section {
+  padding-top: 12px !important;
+  padding-bottom: clamp(36px, 4.5vw, 64px) !important;
+}
+
+/* Mantiene la prima frase della slide 02 su una sola riga */
+#soluzioni .caption-sub,
+#caption-sub {
+  max-width: none !important;
+  width: max-content;
+  max-width: 100% !important;
+}
+
+/* Allinea l'altezza del box hero di Bistrò a Vision e Mobile */
+body .hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10; /* oppure 4 / 3 se vuoi un taglio leggermente più alto */
+  max-height: 440px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+body .hero-stage .stage-tilt-wrap,
+body .hero-stage .stage-hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body .hero-stage .stage-hero-img {
+  object-fit: cover;
+  object-position: center;
+}

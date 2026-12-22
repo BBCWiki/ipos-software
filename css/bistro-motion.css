@@ -1,0 +1,39 @@
+/* iPOS Bistrò – animazioni */
+.vm-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#a45f43,#d08b68);z-index:9999;pointer-events:none}
+header.vm-scrolled{box-shadow:0 8px 30px -12px rgba(15,23,42,.25);transition:box-shadow .3s}
+.vm-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.vm-reveal.is-in{opacity:1;transform:none}
+.vm-word{display:inline-block;opacity:0;transform:translateY(.5em);animation:vmUp .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d)}
+@keyframes vmUp{to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(164,95,67,.18),transparent 70%);animation:vmGlow 9s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+@keyframes vmGlow{to{transform:translate(-80px,90px) scale(1.15)}}
+.hero-grid{position:relative;z-index:1}
+#hero-stage{transition:transform .4s ease-out;will-change:transform}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:vmShine 4s ease-in-out infinite}
+@keyframes vmShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.showcase-frame.is-active .showcase-img{animation:vmKen 9s ease-out forwards}
+@keyframes vmKen{from{transform:scale(1)}to{transform:scale(1.07)}}
+.vm-bar{height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;margin-top:10px}
+.vm-bar i{display:block;height:100%;background:#d08b68;transition:width .5s ease}
+.bento-tile{transition:transform .35s ease,box-shadow .35s ease;position:relative}
+.bento-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(208,139,104,.22),transparent 45%)}
+.bento-tile:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(15,23,42,.35)}
+.bento-tile:hover::after{opacity:1}
+.choice-btn,.seg-btn{transition:transform .2s ease,background-color .2s,color .2s}
+.choice-btn:active,.seg-btn:active{transform:scale(.95)}
+.vm-pop{animation:vmPop .35s ease}
+@keyframes vmPop{50%{transform:scale(1.06)}}
+.config-preview-summary.vm-swap{animation:vmSwap .45s ease}
+@keyframes vmSwap{from{opacity:.3;transform:translateY(6px)}}
+@media (max-width:768px){.hero::before{width:300px;height:300px}.vm-reveal{transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.vm-reveal,.vm-word{opacity:1!important;transform:none!important}}
+
+/* Pattern ristorazione nella hero */
+#hero.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22 fill=%22none%22 stroke=%22%23a45f43%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%0A%3Cg transform=%22translate%2822 24%29%22%3E%3Cpath d=%22M0 10h30v14a15 15 0 0 1-30 0z%22/%3E%3Cpath d=%22M30 14h5a6 6 0 0 1 0 12h-5%22/%3E%3Cpath d=%22M8 0c-3 3 3 5 0 8M18 0c-3 3 3 5 0 8%22/%3E%3C/g%3E%0A%3Cg transform=%22translate%28150 18%29%22%3E%3Cpath d=%22M4 0v14a6 6 0 0 0 12 0V0M10 0v48%22/%3E%3Cpath d=%22M40 0c-8 4-8 22 0 26v22%22/%3E%3C/g%3E%0A%3Cg transform=%22translate%2896 108%29%22%3E%3Cpath d=%22M0 0h26l-4 22a9 9 0 0 1-18 0z%22/%3E%3Cpath d=%22M13 31v17M4 48h18%22/%3E%3C/g%3E%0A%3Cg transform=%22translate%28168 128%29%22%3E%3Cpath d=%22M0 28c4-20 40-20 44 0-10 6-34 6-44 0z%22/%3E%3Cpath d=%22M12 12l4 16M22 8v20M32 12l-4 16%22/%3E%3C/g%3E%0A%3Cg transform=%22translate%2818 150%29%22%3E%3Cpath d=%22M0 36a24 24 0 0 1 48 0z%22/%3E%3Cpath d=%22M-4 40h56M24 8v4%22/%3E%3C/g%3E%0A%3Ccircle cx=%22110%22 cy=%2260%22 r=%222%22/%3E%3Ccircle cx=%2262%22 cy=%22112%22 r=%222%22/%3E%3Ccircle cx=%22210%22 cy=%2296%22 r=%222%22/%3E%3Ccircle cx=%22120%22 cy=%22206%22 r=%222%22/%3E%3C/svg%3E");background-size:240px 240px;opacity:.09;
+-webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 45%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 75% 85% at 50% 45%,#000 20%,transparent 80%);animation:vmDrift 60s linear infinite}
+@keyframes vmDrift{to{background-position:240px 240px}}
+:root[data-theme="dark"] #hero.hero::after{opacity:.06;filter:brightness(1.8)}
+@media (max-width:768px){#hero.hero::after{background-size:170px 170px;opacity:.07}}
+#hero .hero-grid,#hero .container{position:relative;z-index:1}

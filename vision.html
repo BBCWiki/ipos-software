@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>IPos Vision — Software per l'Ottica e Retail Analytics | BBC
+            Technologies</title>
+        <meta name="description"
+            content="iPOS Vision, iPOS Vision Air e Vision AI Retail Analytics di BBC Technologies per centri ottici, laboratori e catene retail." />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+            rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/vision.css">
+        <link rel="stylesheet" href="css/vision-motion.css">
+        <link rel="icon" type="image/webp"
+            href="IMG/loghi/Girella_multicolor.webp">
+
+    </head>
+    <body>
+        <div id="root">
+            <div class="grain-overlay" aria-hidden="true"></div>
+
+            <header
+                class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+                <div
+                    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+                    <!-- Brand Logo -> Torna alla Home -->
+                    <a href="index.html#verticali"
+                        class="flex items-center shrink-0 py-1"
+                        aria-label="Torna alla Home iPOS Suite">
+                        <img src="IMG/loghi/IPos_girella_multicolor.webp"
+                            alt="iPOS — Intelligent point of sale"
+                            class="vision-brand-logo">
+                    </a>
+
+                    <!-- Desktop Navigation -->
+                    <nav
+                        class="hidden xl:flex items-center gap-7 xl:gap-9 ml-8 text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap uppercase tracking-wider">
+                        <a href="index.html#verticali"
+                            class="hover:text-slate-900 transition-colors">Home</a>
+                        <a href="#soluzioni"
+                            class="text-[#2A52BE] hover:text-[#2A52BE] transition-colors"
+                            aria-current="page">Soluzioni</a>
+                        <a href="#confronto"
+                            class="hover:text-[#2A52BE] transition-colors">Confronto</a>
+                        <a href="#ecosistema"
+                            class="hover:text-[#2A52BE] transition-colors">Ecosistema</a>
+                        <a href="#configura"
+                            class="hover:text-[#2A52BE] transition-colors">Configura</a>
+                    </nav>
+
+                    <!-- 2 Azioni Destra -->
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <a href="simulatore.html"
+                            class="hidden sm:inline-flex group items-center justify-center px-4 py-2.5 rounded-xl bg-[#0EA5E9]/15 border border-[#0EA5E9]/40 text-slate-900 hover:bg-[#0EA5E9] hover:text-white transition-all font-black text-[11px] uppercase tracking-wider shadow-sm">
+                            <span
+                                class="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] group-hover:bg-white animate-pulse mr-1.5 transition-colors"></span>
+                            SIMULATORE LIVE
+                        </a>
+                        <button type="button" id="header-demo-btn"
+                            class="bg-slate-900 hover:bg-[#2A52BE] text-white font-bold text-[10px] sm:text-[11px] uppercase tracking-wider px-3.5 sm:px-5 py-2.5 rounded-xl transition-colors inline-flex items-center justify-center whitespace-nowrap shadow-sm cursor-pointer">
+                            Richiedi Demo
+                        </button>
+
+                        <!-- Hamburger Mobile -->
+                        <button id="mobile-menu-btn" type="button"
+                            aria-label="Apri menu" aria-expanded="false"
+                            aria-controls="mobile-menu"
+                            class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none transition-colors">
+                            <svg id="icon-menu" class="w-5 h-5"
+                                viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <line x1="4" y1="6" x2="20" y2="6"></line>
+                                <line x1="4" y1="12" x2="20" y2="12"></line>
+                                <line x1="4" y1="18" x2="20" y2="18"></line>
+                            </svg>
+                            <svg id="icon-close" class="w-5 h-5 hidden"
+                                viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Mobile -->
+                <div id="mobile-menu"
+                    class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl xl:hidden flex-col p-6 space-y-4 text-xs font-bold uppercase tracking-wider text-slate-700 z-[9999]">
+                    <a href="index.html#verticali"
+                        class="text-[#2A52BE] py-1 transition-colors">← Torna
+                        alla Home</a>
+                    <a href="#soluzioni"
+                        class="text-[#2A52BE] py-1 transition-colors"
+                        aria-current="page">Soluzioni</a>
+                    <a href="#confronto"
+                        class="hover:text-[#2A52BE] py-1 transition-colors">Confronto</a>
+                    <a href="#ecosistema"
+                        class="hover:text-[#2A52BE] py-1 transition-colors">Ecosistema</a>
+                    <a href="#configura"
+                        class="hover:text-[#2A52BE] py-1 transition-colors">Configura</a>
+                    <div
+                        class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+                        <a href="simulatore.html"
+                            class="inline-flex items-center justify-center px-3 py-3 rounded-xl bg-[#0EA5E9]/15 border border-[#0EA5E9]/40 text-slate-900 font-black text-[11px] uppercase tracking-wider text-center">
+                            SIMULATORE
+                        </a>
+                        <button type="button" id="mobile-demo-btn"
+                            class="inline-flex items-center justify-center px-3 py-3 rounded-xl bg-slate-900 text-white font-bold text-[11px] uppercase tracking-wider text-center">
+                            Richiedi Demo
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <!-- HERO -->
+                <section id="hero" class="hero">
+
+                    <div class="container hero-grid hero-with-config">
+                        <div class="hero-left-col">
+
+                            <div class="hero-stage" id="hero-stage">
+
+                                <div class="stage-tilt-wrap"
+                                    id="stage-tilt-wrap">
+                                    <img
+                                        id="hero-stage-img"
+                                        class="stage-hero-img"
+                                        src="IMG/IPos-Vision/hardware-counter.webp"
+                                        alt="Postazione di cassa e dispositivi per un centro ottico">
+                                </div>
+
+                                <div class="stage-shadow"
+                                    aria-hidden="true"></div>
+
+                            </div>
+
+                            <div class="hero-copy" id="hero-copy">
+
+                                <img
+                                    src="IMG/loghi/IPosVision_girella_multicolor.webp"
+                                    alt="IPos Vision"
+                                    class="hero-brand-logo" width="1903"
+                                    height="472">
+
+                                <h1 class="hero-title">
+                                    Tecnologia su misura per il centro ottico.
+                                </h1>
+
+                                <p class="hero-sub">
+                                    Con IPos Vision gestisci con semplicità i
+                                    tuoi clienti.
+                                    Prescrizioni, occhiale completo, lenti a
+                                    contatto,
+                                    fatturazione elettronica, sistema tessera
+                                    sanitaria
+                                    in un solo flusso. Con IPos Vision AI tutto
+                                    il tuo
+                                    negozio in un solo IPad.
+                                </p>
+
+                                <div class="hero-trust-strip">
+                                    <div class="trust-item">
+                                        <span class="trust-val">Sistema
+                                            TS</span>
+                                        <span class="trust-label">
+                                            Invio telematico spese sanitarie
+                                            integrato
+                                        </span>
+                                    </div>
+
+                                    <div class="trust-item">
+                                        <span class="trust-val">iPad &amp;
+                                            GDPR</span>
+                                        <span class="trust-label">Vendita mobile
+                                            e GDPR compliant</span>
+                                    </div>
+
+                                    <div class="trust-item">
+                                        <span class="trust-val">Italia</span>
+                                        <span class="trust-label">
+                                            Start-up in negozio e assistenza
+                                            tecnica diretta
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-panel hero-config-panel"
+                            id="configura">
+                            <div class="kicker-meta">
+                                <span>Progetto su Misura</span>
+                                <span class="meta-sep"
+                                    aria-hidden="true">·</span>
+                                <span>Demo personalizzata online o in
+                                    sede</span>
+                            </div>
+
+                            <h2 class="section-title">
+                                Configura il tuo centro ottico.
+                            </h2>
+
+                            <!-- 1. SUITE SOFTWARE (selezione multipla) -->
+                            <div class="config-group">
+                                <div class="config-label-row">
+                                    <span class="config-label">Suite Software</span>
+                                    <span class="config-hint"
+                                        id="venue-sub-preview">IPos
+                                        Vision</span>
+                                </div>
+
+                                <div class="venue-grid" data-group="suite"
+                                    role="group" aria-label="Suite Software">
+                                    <button type="button" aria-pressed="true"
+                                        class="choice-btn venue-btn is-active"
+                                        data-sub="Gestionale completo con infrastruttura data base locale">
+                                        IPos Vision
+                                    </button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-sub="App per IPad completa e integrata ad Ipos Vision per la gestione dei clienti (Anagrafica, GDPR, Prescrizioni e occhiale completo), collegata alla stampante scontrini per la gestione dei pagamenti, consultazione stock prodotti. Tutto in mobilità.">
+                                        App Mobile
+                                    </button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-sub="App per IPad completa, con Data Base in Cloud per la gestione dei clienti (Anagrafica, GDPR, Prescrizioni e occhiale completo), collegata alla stampante scontrini per la gestione dei pagamenti. Tutto in mobilità.">
+                                        IPos Vision Air
+                                    </button>
+
+                                    <button type="button" aria-pressed="false"
+                                        class="choice-btn venue-btn"
+                                        data-sub="Il sistema sfrutta l'intelligenza artificiale per il rilevamento degli accessi e la conversione dei dati di vendita. Estrazione report con tasso di trasformazione Ingressi/scontrini. Perfettamente integrato con Ipos Vision.">
+                                        Contapersone Vision AI
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 2. STRUTTURA AZIENDALE (selezione multipla) -->
+                            <div class="config-group">
+                                <div class="config-label-row">
+                                    <span class="config-label">Struttura
+                                        Aziendale</span>
+                                    <span class="config-hint">Selezione
+                                        multipla</span>
+                                </div>
+
+                                <div class="option-row" data-group="scale"
+                                    role="group"
+                                    aria-label="Struttura Aziendale">
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn"
+                                        data-val="Singolo Centro Ottico">
+                                        Singolo Centro Ottico
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="true"
+                                        class="choice-btn is-active"
+                                        data-val="2–5 Punti Vendita">
+                                        2–5 Punti Vendita
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn"
+                                        data-val="Catena Retail (6+)">
+                                        Catena Retail (6+)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 3. INFRASTRUTTURA (selezione multipla) -->
+                            <div class="config-group">
+                                <div class="config-label-row">
+                                    <span
+                                        class="config-label">Infrastruttura</span>
+                                    <span class="config-hint">Selezione
+                                        multipla</span>
+                                </div>
+
+                                <div class="option-grid-multi"
+                                    data-group="infra" role="group"
+                                    aria-label="Infrastruttura">
+                                    <button type="button"
+                                        aria-pressed="true"
+                                        class="choice-btn multi-choice is-active"
+                                        data-val="PC cassa Windows">
+                                        PC cassa Windows
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Stampante Fiscale">
+                                        Stampante Fiscale
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="iPad">
+                                        iPad
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Lettore codici">
+                                        Lettore codici
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Kiosk pagamenti automatici">
+                                        Kiosk pagamenti automatici
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Cassetto rendiresto automatico">
+                                        Cassetto rendiresto automatico
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Kit Contapersone Vision AI">
+                                        Kit Contapersone Vision AI
+                                    </button>
+
+                                    <button type="button"
+                                        aria-pressed="false"
+                                        class="choice-btn multi-choice"
+                                        data-val="Kit Contapersone Vision AI">
+                                        Pos bancario PAX
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="config-actions">
+                                <button type="button"
+                                    class="btn btn-primary btn-full"
+                                    id="config-demo-btn">
+                                    Richiedi Demo Personalizzata
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="vision-motion-bg" aria-hidden="true">
+                    <svg viewBox="0 0 1440 800" fill="none"
+                        preserveAspectRatio="xMidYMid slice">
+                    </svg>
+                </div>
+
+                <!-- SHOWCASE SOLUZIONI (01 - 04) -->
+                <section id="soluzioni" class="showcase-pin">
+                    <div class="showcase-viewport" id="showcase-viewport">
+                        <div class="showcase-frames" id="showcase-frames">
+                            <figure class="showcase-frame" data-index="0">
+                                <img
+                                    alt="Centro ottico italiano moderno con banco cassa attrezzato con IPos Vision"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Vision/optical-boutiqu.webp">
+                            </figure>
+                            <figure class="showcase-frame is-active"
+                                data-index="1">
+                                <img
+                                    alt="Consulenza ottica personalizzata su tablet con IPos Vision Air"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Vision/mobile-consultation.webp">
+                            </figure>
+                            <figure class="showcase-frame" data-index="2">
+                                <img
+                                    alt="Showroom ottico monitorato con soluzioni Vision AI e Retail Analytics"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Vision/vision-analytics.webp">
+                            </figure>
+                            <figure class="showcase-frame" data-index="3">
+                                <img
+                                    alt="Barriera cassa chiavi in mano con registratore telematico e scanner"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Vision/ottica-showcase-vision-ai.webp">
+                            </figure>
+                            <figure class="showcase-frame" data-index="4">
+                                <img
+                                    alt="Hardware e assistenza in tutta Italia per centri ottici"
+                                    class="showcase-img"
+                                    src="IMG/IPos-Vision/hardware-counter.webp">
+                            </figure>
+                        </div>
+                        <div class="showcase-hud">
+                            <div class="showcase-caption" id="showcase-caption">
+                                <span class="caption-index"
+                                    id="caption-index">02 / 04 · BBC
+                                    Technologies</span>
+                                <h2 class="caption-title"
+                                    id="caption-title">IPos Vision Air in
+                                    mobilità</h2>
+                                <p class="caption-sub"
+                                    id="caption-sub">Accompagna il cliente
+                                    davanti allo specchio con iPad o tablet:
+                                    configura lenti, verifica disponibilità e
+                                    raccogli i consensi GDPR senza tornare al
+                                    banco.</p>
+                            </div>
+                            <div class="showcase-controls" role="tablist"
+                                aria-label="Fasi soluzioni BBC Technologies">
+                                <button type="button" role="tab"
+                                    aria-selected="true"
+                                    class="stage-dot is-active"
+                                    data-slide="0">01</button>
+                                <button type="button" role="tab"
+                                    aria-selected="false" class="stage-dot"
+                                    data-slide="1">02</button>
+                                <button type="button" role="tab"
+                                    aria-selected="false" class="stage-dot"
+                                    data-slide="2">03</button>
+                                <button type="button" role="tab"
+                                    aria-selected="false" class="stage-dot"
+                                    data-slide="3">04</button>
+                                <button type="button" role="tab"
+                                    aria-selected="false" class="stage-dot"
+                                    data-slide="4">05</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONFRONTO PRIMA / DOPO -->
+                <section id="confronto" class="comparison-section">
+                    <div class="container comparison-grid">
+                        <div class="comparison-wrap" id="comparison-wrap">
+                            <div class="comparison-layer">
+                                <img
+                                    alt="Banco ottico tradizionale con faldoni cartacei"
+                                    class="comparison-img"
+                                    src="IMG/IPos-Vision/legacy-desk.webp">
+                                <span
+                                    class="comparison-label comparison-label-right">Prima
+                                    · Archivi cartacei</span>
+                            </div>
+                            <div class="comparison-layer comparison-after"
+                                id="comparison-after"
+                                style="clip-path: inset(0px 48% 0px 0px);">
+                                <img
+                                    alt="Centro ottico digitalizzato con gestionale IPos Vision"
+                                    class="comparison-img"
+                                    src="IMG/IPos-Vision/optical-boutiqu.webp">
+                                <span
+                                    class="comparison-label comparison-label-left">Dopo
+                                    · Ecosistema BBC</span>
+                            </div>
+                            <div class="comparison-handle"
+                                id="comparison-handle" role="slider"
+                                tabindex="0"
+                                aria-label="Confronta gestione tradizionale e gestione digitale"
+                                aria-valuemin="4" aria-valuemax="96"
+                                aria-valuenow="52" style="left: 52%;">
+                                <div class="handle-line"></div>
+                                <div class="handle-knob">
+                                    <svg width="18" height="18"
+                                        viewBox="0 0 256 256" fill="none"
+                                        aria-hidden="true">
+                                        <polyline
+                                            points="176 144 208 176 176 208"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"></polyline>
+                                        <line x1="48" y1="176" x2="208" y2="176"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"></line>
+                                        <polyline points="80 112 48 80 80 48"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"></polyline>
+                                        <line x1="208" y1="80" x2="48" y2="80"
+                                            stroke="currentColor"
+                                            stroke-width="22"
+                                            stroke-linecap="round"></line>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-copy">
+                            <div class="kicker-meta">
+                                <span>Impatto Operativo</span>
+                                <span class="meta-sep"
+                                    aria-hidden="true">·</span>
+                                <span>Dal banco alla contabilità</span>
+                            </div>
+                            <h2 class="section-title">Meno burocrazia al banco,
+                                più tempo per il cliente.</h2>
+                            <p class="section-sub">Elimina la doppia
+                                trascrizione tra schede cartacee, registratore
+                                di cassa e portale Tessera Sanitaria. Ogni
+                                vendita aggiorna in automatico storico
+                                refrattivo, magazzino, privacy GDPR e documenti
+                                fiscali.</p>
+                            <div class="segmented-control" role="tablist"
+                                aria-label="Vista confronto operativo">
+                                <button type="button" role="tab"
+                                    class="seg-btn is-active" data-pos="82"
+                                    aria-selected="true">Ecosistema BBC</button>
+                                <button type="button" role="tab" class="seg-btn"
+                                    data-pos="18" aria-selected="false">Gestione
+                                    Cartacea</button>
+                            </div>
+                            <div class="proof-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">-65%</span>
+                                    <span class="metric-label">Tempo medio su
+                                        invio Sistema Tessera Sanitaria e
+                                        archiviazione GDPR</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">100%</span>
+                                    <span class="metric-label">Tracciabilità
+                                        prescrizioni, lotti LAC e corrispettivi
+                                        telematici</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BENTO ECOSISTEMA -->
+                <section id="ecosistema" class="bento-section">
+                    <div class="container">
+                        <div class="section-header-stack">
+                            <div class="kicker-meta">
+                                <span>Architettura Integrata</span>
+                            </div>
+                            <h2 class="section-title">Un solo ecosistema, dal
+                                laboratorio alla sala vendita.</h2>
+                        </div>
+                        <div class="bento-grid">
+                            <article class="bento-tile bento-tall">
+                                <img
+                                    alt="Dettaglio macro di lenti oftalmiche con trattamento antiriflesso e montatura in titanio"
+                                    class="bento-img"
+                                    src="IMG/IPos-Vision/optical-lenses.webp">
+                                <div class="bento-footer">
+                                    <h3 class="bento-title">Prescrizioni,
+                                        LAC e Tessera Sanitaria</h3>
+                                    <p class="bento-sub">Gestione puntuale di
+                                        diottrie, ordini occhiali, LOF e LAC.
+                                        Invio telematico al Sistema TS,
+                                        fatturazione elettronica e firma
+                                        digitale dei moduli privacy.</p>
+                                </div>
+                            </article>
+                            <article class="bento-tile bento-top">
+                                <img
+                                    alt="Panoramica di un negozio di ottica analizzato con Vision AI Retail Analytics"
+                                    class="bento-img"
+                                    src="IMG/IPos-Vision/vision-analytics.webp">
+                                <div class="bento-footer">
+                                    <h3 class="bento-title">Vision AI e Data
+                                        Platform</h3>
+                                    <p class="bento-sub">Analisi dei flussi in
+                                        boutique e metriche retail per
+                                        ottimizzare layout, vetrine e
+                                        assortimento montature.</p>
+                                </div>
+                            </article>
+                            <article class="bento-tile bento-bottom">
+                                <div class="bento-footer bento-footer-specs">
+                                    <h3 class="bento-title">Hardware e
+                                        Start-up Guidato</h3>
+                                    <p class="bento-sub">Sistema cassa,
+                                        registratori telematici, IPad mobile,
+                                        lettori barcode
+                                        e avviamento sul campo con i nostri
+                                        tecnici.</p>
+                                    <div class="bento-meta-line tabular-nums">
+                                        <span>Supporto Nazionale</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-10 md:py-12">
+                    <div class="container">
+                        <div
+                            class="rounded-3xl border border-black/10 bg-white px-6 py-8 md:px-10 md:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-sm">
+                            <div class="space-y-2 max-w-2xl">
+                                <p
+                                    class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2A52BE]">Avviamento
+                                    chiavi in mano</p>
+                                <h2
+                                    class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">Porta
+                                    IPos Vision nel tuo centro ottico.</h2>
+                                <p
+                                    class="text-sm md:text-base text-slate-600">Installazione,
+                                    importazione anagrafiche e assistenza
+                                    tecnica diretta in Italia, con
+                                    configurazione su misura per banco, iPad e
+                                    Sistema TS.</p>
+                            </div>
+                            <div
+                                class="flex flex-wrap items-center gap-3 shrink-0">
+                                <a href="#configura"
+                                    class="btn btn-ghost">Rivedi
+                                    configurazione</a>
+                                <button type="button" class="btn btn-primary"
+                                    onclick="document.getElementById('header-demo-btn')?.click()">Richiedi
+                                    Demo</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <footer id="azienda"
+                class="bg-white pt-12 md:pt-20 pb-12 md:pb-16 px-6 sm:px-8 md:px-12 lg:px-16 border-t border-black/10 text-[11px] font-medium tracking-wider text-neutral-500 relative">
+                <div class="max-w-[1920px] mx-auto text-left">
+                    <div
+                        class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 border-b border-black/10 pb-12 md:pb-16 text-left">
+
+                        <!-- Colonna 1: SCOPRI -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Scopri</h3>
+                            <ul
+                                class="space-y-2 uppercase text-[10px] font-bold tracking-widest text-neutral-600">
+                                <li><a href="index.html"
+                                        class="text-[#2A52BE] hover:text-black transition-colors">←
+                                        Home iPOS Suite</a></li>
+                                <li><a href="index.html#ecosistema"
+                                        class="hover:text-black transition-colors">Ecosistema
+                                        iPOS</a></li>
+                                <li><a href="index.html#architecture"
+                                        class="hover:text-black transition-colors">Architettura</a></li>
+                                <li><a href="index.html#front-end"
+                                        class="hover:text-black transition-colors">Front-End</a></li>
+                                <li><a href="index.html#back-office"
+                                        class="hover:text-black transition-colors">Back-Office</a></li>
+                                <li><a href="https://www.bbc-tech.com"
+                                        target="_blank" rel="noopener"
+                                        class="hover:text-black transition-colors">Sito
+                                        Aziendale</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Colonna 2: CONTATTI -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Contatti</h3>
+                            <div
+                                class="space-y-1.5 text-neutral-600 text-[10px] leading-relaxed">
+                                <p><strong
+                                        class="text-black font-bold">E-mail:</strong>
+                                    <a href="mailto:Sales@bbctech.it"
+                                        class="hover:underline">Sales@bbctech.it</a></p>
+                                <p><strong
+                                        class="text-black font-bold">Tel:</strong>
+                                    +39 051 0826005</p>
+                                <p class="pt-1">Via Domenico Cimarosa,
+                                    101<br>40033 Casalecchio di Reno (BO)</p>
+                            </div>
+                        </div>
+
+                        <!-- Colonna 3: AREA LEGALE -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Area
+                                Legale</h3>
+                            <ul
+                                class="space-y-2 uppercase text-[10px] font-bold tracking-widest text-neutral-600">
+                                <li><a
+                                        href="https://www.bbc-tech.com/privacy-policy"
+                                        target="_blank" rel="noopener"
+                                        class="hover:text-black transition-colors">Privacy
+                                        Policy</a></li>
+                                <li><a
+                                        href="https://www.bbc-tech.com/cookie-policy"
+                                        target="_blank" rel="noopener"
+                                        class="hover:text-black transition-colors">Cookie
+                                        Policy</a></li>
+                                <li><a href="sitemap.xml"
+                                        class="hover:text-black transition-colors">Sitemap</a></li>
+                                <li><a href="#"
+                                        onclick="alert('Sezione in aggiornamento'); return false;"
+                                        class="hover:text-black transition-colors cursor-pointer">Note
+                                        Legali</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Colonna 4: SOCIAL -->
+                        <div class="space-y-3 text-left">
+                            <h3
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-black mb-3">Social</h3>
+                            <div
+                                class="flex flex-wrap gap-2.5 pt-1 justify-start">
+                                <a
+                                    href="https://www.facebook.com/bbctechnologiessrl/"
+                                    target="_blank" rel="noopener"
+                                    aria-label="Facebook"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><path
+                                            d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/company/12620704/"
+                                    target="_blank" rel="noopener"
+                                    aria-label="LinkedIn"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><path
+                                            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect
+                                            x="2" y="9" width="4"
+                                            height="12"></rect><circle cx="4"
+                                            cy="4" r="2"></circle></svg>
+                                </a>
+                                <a
+                                    href="https://www.instagram.com/bbctechnologiessrl/"
+                                    target="_blank" rel="noopener"
+                                    aria-label="Instagram"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><rect
+                                            x="2" y="2" width="20" height="20"
+                                            rx="5" ry="5"></rect><path
+                                            d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line
+                                            x1="17.5" y1="6.5" x2="17.51"
+                                            y2="6.5"></line></svg>
+                                </a>
+                                <a
+                                    href="https://www.youtube.com/channel/UCnpYb5AzAyIra9X0Y9Q9moQ/featured"
+                                    target="_blank" rel="noopener"
+                                    aria-label="YouTube"
+                                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:border-black hover:bg-black group transition-all duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="text-gray-400 group-hover:text-white transition-colors"><path
+                                            d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon
+                                            points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="text-center space-y-2 text-[9px] md:text-[10px] text-neutral-500 pt-16 md:pt-20">
+                        <p
+                            class="font-black text-neutral-800 tracking-[0.2em] uppercase">
+                            © 2026 BY BBC TECHNOLOGIES S.R.L. VIA DOMENICO
+                            CIMAROSA 101, CASALECCHIO DI RENO (BO)
+                        </p>
+                        <p class="tracking-wide">
+                            P.IVA 00653941203 — Codice fiscale e numero
+                            d'iscrizione del Registro delle Imprese di Bologna
+                            n. 03720160377
+                        </p>
+                    </div>
+                </div>
+            </footer>
+
+            <!-- DRAWER RICHIESTA DEMO -->
+            <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+            <aside class="demo-drawer" id="demo-drawer" role="dialog"
+                aria-modal="true" aria-labelledby="drawer-title" hidden>
+                <div class="drawer-header">
+                    <h2 id="drawer-title" class="drawer-title">Richiedi una
+                        Demo</h2>
+                    <button type="button" class="icon-btn" id="drawer-close"
+                        aria-label="Chiudi pannello richiesta demo">
+                        <svg width="18" height="18" viewBox="0 0 256 256"
+                            fill="none" aria-hidden="true">
+                            <line x1="200" y1="56" x2="56" y2="200"
+                                stroke="currentColor" stroke-width="22"
+                                stroke-linecap="round"></line>
+                            <line x1="200" y1="200" x2="56" y2="56"
+                                stroke="currentColor" stroke-width="22"
+                                stroke-linecap="round"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="drawer-body">
+                    <div class="drawer-config-box">
+                        <span class="drawer-config-kicker">Configurazione
+                            allegata alla richiesta</span>
+                        <span class="drawer-config-main"
+                            id="drawer-cfg-main">Suite + Vision AI · Singolo
+                            Centro Ottico</span>
+                        <span class="drawer-config-meta"
+                            id="drawer-cfg-meta">Kit Hardware + Cassa — Start-up
+                            guidato e importazione anagrafiche esistenti</span>
+                    </div>
+                    <form class="demo-form" id="vision-demo-form">
+                        <div class="form-field">
+                            <label for="demo-name" class="form-label">Nome e
+                                Cognome</label>
+                            <input id="demo-name" class="form-input"
+                                placeholder="Es. Marco Bellini" required
+                                type="text">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-company" class="form-label">Centro
+                                Ottico / Azienda</label>
+                            <input id="demo-company" class="form-input"
+                                placeholder="Es. Ottica Centro Bologna" required
+                                type="text">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-email" class="form-label">Email
+                                Aziendale</label>
+                            <input id="demo-email" class="form-input"
+                                placeholder="nome@centroottico.it" required
+                                type="email">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-phone"
+                                class="form-label">Telefono</label>
+                            <input id="demo-phone"
+                                class="form-input tabular-nums"
+                                placeholder="+39 051 ..." required type="tel">
+                        </div>
+                        <div class="form-field">
+                            <label for="demo-notes" class="form-label">Esigenze
+                                specifiche (opzionale)</label>
+                            <textarea id="demo-notes" class="form-textarea"
+                                placeholder="Es. Migrazione da gestionale precedente, numero postazioni cassa, interesse per Vision AI..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full"
+                            id="demo-submit-btn">Prenota Dimostrazione</button>
+                    </form>
+                    <div class="drawer-contact-note tabular-nums">
+                        Preferisci un contatto telefonico diretto? Chiama la
+                        sede BBC Technologies al <strong>+39 051 082
+                            6005</strong> (Via Domenico Cimarosa 101,
+                        Casalecchio di Reno, BO).
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <script>
+    (function () {
+      // 1. Hero Module Tabs
+      var heroModules = [
+        { title: 'IPos Vision', desc: 'Gestionale completo per il centro ottico', img: 'IMG/IPos-Vision/hardware-counter.webp' },
+        { title: 'IPos Vision Air', desc: 'Consulenza allo specchio su iPad e tablet con configurazione lenti e firma GDPR', img: 'IMG/IPos-Vision/mobile-consultation.webp' },
+        { title: 'Suite + Vision AI', desc: 'Gestionale integrato con Retail Analytics e Data Platform', img: 'IMG/IPos-Vision/vision-analytics.webp' }
+      ];
+      document.querySelectorAll('.module-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var idx = Number(tab.getAttribute('data-mod')) || 0;
+          var item = heroModules[idx];
+          document.querySelectorAll('.module-tab').forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.getElementById('hero-stage-img').src = item.img;
+          document.getElementById('stage-caption-title').textContent = item.title;
+          document.getElementById('stage-caption-desc').textContent = item.desc;
+        });
+      });
+
+      // 2. Showcase 01 - 05
+      var slides = [
+        { idx: '01 / 05 · BBC Technologies', title: 'IPos Vision al centro del negozio', sub: 'Gestione completa di prescrizioni, ordini laboratorio, magazzino montature,\nfatturazione elettronica e invio al Sistema Tessera Sanitaria.' },
+        { idx: '02 / 05 · BBC Technologies', title: 'IPos Vision APP in mobilità', sub: 'Accompagna il cliente davanti allo specchio con iPad o tablet:\nconfigura lenti, verifica disponibilità e raccogli i consensi GDPR.' },
+        { idx: '03 / 05 · BBC Technologies', title: 'IPos Vision AIR in mobilità', sub: 'App per iPad completa con database in Cloud per clienti e GDPR,\ncollegata alla stampante scontrini per pagamenti in mobilità.' },
+        { idx: '04 / 05 · BBC Technologies', title: 'Vision AI e Retail Analytics', sub: 'Misura flussi in boutique, tempi di sosta e conversioni\nper ottimizzare vetrine, espositori e assortimenti.' },
+        { idx: '05 / 05 · BBC Technologies', title: 'Hardware e assistenza in tutta Italia', sub: 'Barriere cassa chiavi in mano, registratori telematici e lettori wireless\ncon avviamento sul campo e tecnici dedicati.' }
+        ];
+        function setShowcaseSlide(s) {
+        s = Number(s) || 0;
+        if (!slides[s]) return;
+        document.querySelectorAll('.stage-dot').forEach(function (d) {
+            var active = Number(d.getAttribute('data-slide')) === s;
+            d.classList.toggle('is-active', active);
+            d.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.showcase-frame').forEach(function (f, i) {
+            f.classList.toggle('is-active', i === s);
+        });
+        var cIdx = document.getElementById('caption-index');
+        var cTitle = document.getElementById('caption-title');
+        var cSub = document.getElementById('caption-sub');
+        if (cIdx) cIdx.textContent = slides[s].idx;
+        if (cTitle) cTitle.textContent = slides[s].title;
+        if (cSub) cSub.textContent = slides[s].sub;
+        }
+        document.querySelectorAll('.stage-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+            setShowcaseSlide(dot.getAttribute('data-slide'));
+        });
+        });
+        setShowcaseSlide(0);
+
+      // 3. Slider Confronto Prima / Dopo
+      var compWrap = document.getElementById('comparison-wrap');
+      var compAfter = document.getElementById('comparison-after');
+      var compHandle = document.getElementById('comparison-handle');
+      var comparisonLabels = compWrap.querySelectorAll('.comparison-label');
+      comparisonLabels.forEach(function (label) {
+        compWrap.appendChild(label);
+      });
+      var comparisonPct = 52;
+      function setComparison(pct) {
+        pct = Math.max(4, Math.min(96, pct));
+        comparisonPct = pct;
+        compAfter.style.clipPath = 'inset(0px ' + (100 - pct) + '% 0px 0px)';
+        compHandle.style.left = pct + '%';
+        compHandle.setAttribute('aria-valuenow', Math.round(pct));
+      }
+      compHandle.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 10 : 1;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          setComparison(comparisonPct - step);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          setComparison(comparisonPct + step);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          setComparison(4);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          setComparison(96);
+        }
+      });
+      var dragging = false;
+      function updateFromPointer(clientX) {
+        var rect = compWrap.getBoundingClientRect();
+        var pct = ((clientX - rect.left) / rect.width) * 100;
+        setComparison(pct);
+      }
+      compWrap.addEventListener('pointerdown', function (e) { dragging = true; updateFromPointer(e.clientX); });
+      window.addEventListener('pointermove', function (e) { if (dragging) updateFromPointer(e.clientX); });
+      window.addEventListener('pointerup', function () { dragging = false; });
+      document.querySelectorAll('.seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.seg-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          setComparison(Number(btn.getAttribute('data-pos')) || 52);
+        });
+      });
+
+      // 4. Configuratore e invio demo: gestiti dallo script in fondo alla pagina
+
+      // 5. Drawer Demo & Tema
+      var drawer = document.getElementById('demo-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+      function openDrawer() {
+        if (drawer) drawer.hidden = false;
+        if (backdrop) backdrop.hidden = false;
+      }
+
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuIcon = document.getElementById('icon-menu');
+      var closeIcon = document.getElementById('icon-close');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenu.classList.toggle('flex', !isHidden);
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+          if (menuIcon) menuIcon.classList.toggle('hidden', !isHidden);
+          if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+          });
+        });
+      }
+
+      var mobileDemoBtn = document.getElementById('mobile-demo-btn');
+      if (mobileDemoBtn) {
+        mobileDemoBtn.addEventListener('click', function () {
+          if (mobileMenu) {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+          }
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          if (menuIcon) menuIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+          openDrawer();
+        });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var html = document.documentElement;
+          var dark = html.getAttribute('data-theme') === 'dark';
+          html.setAttribute('data-theme', dark ? 'light' : 'dark');
+          themeBtn.textContent = dark ? 'Tema Scuro' : 'Tema Chiaro';
+        });
+      }
+    })();
+  </script>
+        <script src="js/vision-motion.js" defer></script>
+        <script>
+(function () {
+  var suiteBtns = document.querySelectorAll('.venue-grid .venue-btn');
+  var subPreview = document.getElementById('venue-sub-preview');
+  var scaleBtns = document.querySelectorAll('.option-row[data-group="scale"] .choice-btn');
+  var infraBtns = document.querySelectorAll('.option-grid-multi .multi-choice');
+
+  function getSelectedValues(selector) {
+    return Array.from(new Set(
+      Array.from(document.querySelectorAll(selector))
+        .map(function (el) { return (el.getAttribute('data-val') || '').trim(); })
+        .filter(Boolean)
+    ));
+  }
+
+  var state = {
+    suites: getSelectedValues('.venue-grid .venue-btn.is-active'),
+    scales: getSelectedValues('.option-row[data-group="scale"] .choice-btn.is-active'),
+    infra: getSelectedValues('.option-grid-multi .multi-choice.is-active')
+  };
+
+  function getDefaultPreview() {
+    var active = Array.from(document.querySelectorAll('.venue-grid .venue-btn.is-active'));
+    if (!active.length) return 'Nessuna suite selezionata';
+    var last = active[active.length - 1];
+    return last.getAttribute('data-sub') || last.getAttribute('data-val');
+  }
+
+  function getSuitesSummary() {
+    var active = Array.from(document.querySelectorAll('.venue-grid .venue-btn.is-active'));
+    if (!active.length) return 'Nessuna suite selezionata';
+    return active.map(function (btn) {
+      var val = btn.getAttribute('data-val');
+      var sub = btn.getAttribute('data-sub');
+      return sub ? (val + ' [' + sub + ']') : val;
+    }).join(', ');
+  }
+
+  function syncDrawer() {
+    var mainEl = document.getElementById('drawer-cfg-main');
+    var metaEl = document.getElementById('drawer-cfg-meta');
+
+    if (mainEl) {
+      var mainSuites = state.suites.length ? state.suites.join(', ') : 'IPos Vision';
+      var mainScales = state.scales.length ? state.scales.join(', ') : 'Struttura da definire';
+      mainEl.textContent = mainSuites + ' · ' + mainScales;
+    }
+
+    if (metaEl) {
+      var infraText = state.infra.length ? state.infra.join(', ') : 'Nessuna voce selezionata';
+      metaEl.textContent = 'Dettaglio suite: ' + getSuitesSummary() + ' — Infrastruttura: ' + infraText;
+    }
+  }
+
+  function bindMultiGroup(buttons, key, selector, withPreview) {
+    buttons.forEach(function (btn) {
+      if (withPreview) {
+        btn.addEventListener('mouseenter', function () {
+          if (subPreview) subPreview.textContent = btn.getAttribute('data-sub') || btn.getAttribute('data-val');
+        });
+        btn.addEventListener('mouseleave', function () {
+          if (subPreview) subPreview.textContent = getDefaultPreview();
+        });
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        var active = !btn.classList.contains('is-active');
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+
+        state[key] = getSelectedValues(selector);
+
+        if (withPreview && subPreview) {
+          subPreview.textContent = active
+            ? (btn.getAttribute('data-sub') || btn.getAttribute('data-val'))
+            : getDefaultPreview();
+        }
+        syncDrawer();
+      }, true);
+    });
+  }
+
+  bindMultiGroup(suiteBtns, 'suites', '.venue-grid .venue-btn.is-active', true);
+  bindMultiGroup(scaleBtns, 'scales', '.option-row[data-group="scale"] .choice-btn.is-active', false);
+  bindMultiGroup(infraBtns, 'infra', '.option-grid-multi .multi-choice.is-active', false);
+
+  if (subPreview) subPreview.textContent = getDefaultPreview();
+  syncDrawer();
+
+  // Apertura / chiusura drawer demo
+  var drawer = document.getElementById('demo-drawer');
+  var backdrop = document.getElementById('drawer-backdrop');
+  function openDrawer() {
+    syncDrawer();
+    if (drawer) drawer.hidden = false;
+    if (backdrop) backdrop.hidden = false;
+  }
+  function closeDrawer() {
+    if (drawer) drawer.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  var configDemoBtn = document.getElementById('config-demo-btn');
+  var headerDemoBtn = document.getElementById('header-demo-btn');
+  var drawerCloseBtn = document.getElementById('drawer-close');
+  if (configDemoBtn) configDemoBtn.addEventListener('click', openDrawer);
+  if (headerDemoBtn) headerDemoBtn.addEventListener('click', openDrawer);
+  if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+  // Invio form con riepilogo configurazione
+  var demoForm = document.getElementById('vision-demo-form');
+  if (demoForm) {
+    demoForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = (document.getElementById('demo-name') || {}).value || '';
+      var company = (document.getElementById('demo-company') || {}).value || '';
+      var email = (document.getElementById('demo-email') || {}).value || '';
+      var phone = (document.getElementById('demo-phone') || {}).value || '';
+      var notes = (document.getElementById('demo-notes') || {}).value || '';
+
+      var subject = encodeURIComponent(
+        'Richiesta Demo IPos Vision — ' + (company || (state.suites.join(', ') || 'Centro Ottico'))
+      );
+      var body = encodeURIComponent(
+        'Suite Software: ' + getSuitesSummary() + '\n' +
+        'Struttura Aziendale: ' + (state.scales.length ? state.scales.join(', ') : 'Non specificata') + '\n' +
+        'Infrastruttura: ' + (state.infra.length ? state.infra.join(', ') : 'Non specificata') + '\n' +
+        'Referente: ' + name + '\n' +
+        'Azienda: ' + company + '\n' +
+        'Email: ' + email + '\n' +
+        'Telefono: ' + phone + '\n' +
+        'Note: ' + notes
+      );
+      window.location.href = 'mailto:Sales@bbctech.it?subject=' + subject + '&body=' + body;
+      closeDrawer();
+    });
+  }
+})();
+</script>
+    </body>
+</html>
